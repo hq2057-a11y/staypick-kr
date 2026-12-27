@@ -11,7 +11,7 @@ window.STAYPICK_CONFIG = {
   siteNameKo: "스테이픽",
   tagline: "한국인 인기 숙소 · 할인코드 · 투어·여행 꿀템 통합 허브",
   heroTitle: "한국인이 자주 찾는 숙소를 한곳에",
-  heroSub: "위치·후기·가성비를 따져 고른 숙소 22곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.",
+  heroSub: "위치·후기·가성비를 따져 고른 숙소 24곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.",
 
   /* 2) 제휴 고지 (모든 탭 상단·푸터·숙소 상세에 표시) */
   disclaimer: "*안내되는 링크는 제휴 링크로, 예약·구매 시 일정액의 수수료를 제공받습니다.",
@@ -60,7 +60,7 @@ window.STAYPICK_CONFIG = {
     },
     tripcom: {
       name: "트립닷컴",
-      enabled: true, // 2026-12-27 반영: 숙소별 ID(data.js hotels[].ids.tripcom) 22/22곳 채움(kr.trip.com/detail/?hotelId= 실제 확인) → 숙소 카드·상세의 트립닷컴 버튼 활성화.
+      enabled: true, // 2026-12-27 반영: 숙소별 ID(data.js hotels[].ids.tripcom) 22/22곳 채움(kr.trip.com/detail/?hotelId= 실제 확인) → 숙소 카드·상세의 트립닷컴 버튼 활성화. 2026-12-28 #23·#24 추가로 24/24곳.
       cid: "21044653", // 트립닷컴 SID (사이트 ID) — app.js가 {cid}로 치환
       id: "3797926", // 트립닷컴 Allianceid (i 소문자, 대소문자 그대로 사용)
       code: "", // 공식 할인코드 없음 [확인]
@@ -73,7 +73,7 @@ window.STAYPICK_CONFIG = {
     },
     hotelscombined: {
       name: "호텔스컴바인",
-      enabled: true, // 2026-12-28 반영: 숙소별 ID(data.js hotels[].ids.hotelscombined) 22/22곳 채움(카약 .ksp ID = 호텔스컴바인 /hotels-dateless/h{ID} 동일 ID, 22곳 실제 리다이렉트로 숙소명 일치 확인) → 숙소 카드·상세의 호텔스컴바인 버튼 활성화.
+      enabled: true, // 2026-12-28 반영: 숙소별 ID(data.js hotels[].ids.hotelscombined) 22/22곳 채움(카약 .ksp ID = 호텔스컴바인 /hotels-dateless/h{ID} 동일 ID, 22곳 실제 리다이렉트로 숙소명 일치 확인) → 숙소 카드·상세의 호텔스컴바인 버튼 활성화. 2026-12-28 #23·#24 추가로 24/24곳.
       cid: "",
       id: "kan_252820_563456", // KAYAK Affiliate Network 연동 코드 [확인] — a= 파라미터 사용(a_aid 아님). 같은 코드로 KAYAK 도메인도 지원되나 카약 별도 버튼은 추가하지 않음(나석준님 결정 2026-12-26).
       code: "", // 공식 할인코드 없음 [확인]

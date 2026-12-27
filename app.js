@@ -298,6 +298,53 @@
     }).join("") + "</ul>";
   }
 
+  /* ---------- render: spotlight (🔥 방금 릴스에 나온 숙소) ---------- */
+  function newFlagHtml(h) {
+    if (!h.isNew) return "";
+    return '<span class="new-flag">' + esc(h.newLabel || "NEW · 12/25 추가") + "</span>";
+  }
+
+  function spotlightCard(num, idx) {
+    var h = findHotel(num);
+    if (!h) return "";
+    var agoda = getHotelPartnerUrl("agoda", h);
+    var imgs = hotelImages(h);
+    var isMain = idx === 0;
+    var size = isMain ? "" : " btn-sm";
+    var cta = agoda
+      ? '<a class="btn btn-primary' + size + '" href="' + esc(agoda) + '" target="_blank" rel="noopener sponsored">아고다 바로 확인 ↗</a>'
+      : '<span class="btn btn-primary is-disabled' + size + '" aria-disabled="true">예약 링크 준비중</span>';
+    return '' +
+      '<article class="spot-card ' + (isMain ? "is-main" : "is-sub") + '" data-num="' + h.num + '">' +
+        '<button class="spot-media" type="button" data-detail="' + h.num + '" aria-label="' + esc(h.name) + ' 사진 · 자세히 보기">' +
+          '<img src="' + esc(imgs[0] || h.img || "") + '" alt="' + esc(h.name) + ' 대표 사진" width="640" height="480" decoding="async">' +
+          '<span class="media-badges">' +
+            '<span class="num-badge is-new">#' + pad2(h.num) + "</span>" +
+            '<span class="spot-live">🔥 방금 릴스</span>' +
+          "</span>" +
+        "</button>" +
+        '<div class="spot-body">' +
+          '<p class="spot-meta"><span class="spot-loc">' + esc(h.country) + " · " + esc(h.city) + '</span><span class="spot-key">댓글 키워드 ‘' + esc(h.keyword) + "’</span></p>" +
+          '<h3 class="spot-title"><button type="button" data-detail="' + h.num + '">' + esc(h.name) + "</button></h3>" +
+          '<p class="spot-desc">' + esc(h.desc) + "</p>" +
+          '<div class="tag-row spot-tags">' + (h.tags || []).map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>" +
+          '<div class="spot-actions">' + cta +
+            '<button class="btn btn-ghost' + size + '" type="button" data-detail="' + h.num + '">자세히 보기</button>' +
+          "</div>" +
+        "</div>" +
+      "</article>";
+  }
+
+  function renderSpotlight() {
+    var wrap = $("#spotlight"), grid = $("#spotlightGrid");
+    if (!wrap || !grid) return;
+    var nums = DATA.spotlight || [];
+    var html = nums.map(spotlightCard).filter(Boolean).join("");
+    if (!html) { wrap.hidden = true; return; }
+    grid.innerHTML = html;
+    wrap.hidden = false;
+  }
+
   function hotelCard(h) {
     var agoda = getHotelPartnerUrl("agoda", h);
     var cta = agoda
@@ -309,7 +356,7 @@
         '<span class="num-badge' + (h.isNew ? " is-new" : "") + '">#' + pad2(h.num) + "</span>" +
         '<span class="loc-pill">' + esc(h.country) + " · " + esc(h.city) + "</span>" +
       "</div>";
-    var newFlag = h.isNew ? '<span class="new-flag">NEW · 12/25 추가</span>' : "";
+    var newFlag = newFlagHtml(h);
     var media;
     if (n > 1) {
       media = '<div class="card-media has-gallery">' +
@@ -543,7 +590,7 @@
     var imgs = hotelImages(h);
     var n = imgs.length;
     var numBadge = '<span class="num-badge' + (h.isNew ? " is-new" : "") + '">#' + pad2(h.num) + "</span>";
-    var newFlag = h.isNew ? '<span class="new-flag">NEW · 12/25 추가</span>' : "";
+    var newFlag = newFlagHtml(h);
     var mediaHtml;
     if (n > 1) {
       mediaHtml =
@@ -895,6 +942,7 @@
     var sh = $("#statHotels"); if (sh) sh.textContent = String(HOTELS.length);
     var sd = $("#statDeals"); if (sd) sd.textContent = String((DATA.deals || []).length);
     var st = $("#statTours"); if (st) st.textContent = String((DATA.tours || []).length);
+    renderSpotlight();
     renderHotels();
     renderDeals();
     renderTours();

@@ -1,7 +1,8 @@
 /* ============================================================
    StayPick (스테이픽) — 콘텐츠 데이터
    ------------------------------------------------------------
-   · hotels : 숙소 22곳 (#01 ~ #22). #21·#22는 2026-12-25 추가분.
+   · hotels : 숙소 24곳 (#01 ~ #24). #21·#22는 2026-12-25, #23은 2026-12-26, #24는 2026-12-27 추가분.
+   · spotlight : 상단 고정 '🔥 방금 릴스에 나온 숙소' 영역에 띄울 숙소 번호 (최신 릴스 순, 첫 번째 = 메인 카드).
    · img / images : 대표 사진(img, 첫 장) + 갤러리 사진 배열(images, 첫 장 = img).
                     2장 이상이면 카드 캐러셀·상세 썸네일 갤러리로 표시됩니다.
    · deals  : 할인코드·이벤트 6개 제휴사 (링크·코드는 config.js)
@@ -24,6 +25,9 @@ window.STAYPICK_DATA = {
     { id: "view", label: "뷰맛집" },
     { id: "infinity", label: "인피니티풀" }
   ],
+
+  /* 상단 고정 '🔥 방금 릴스에 나온 숙소' — 최신 릴스 순. 첫 번째가 메인 카드, 나머지가 서브 카드. */
+  spotlight: [24, 23],
 
   hotels: [
     {
@@ -557,6 +561,60 @@ window.STAYPICK_DATA = {
       reel: "",
       rank: 12,
       isNew: true
+    },
+    {
+      num: 23,
+      slug: "noboribetsu-sekisuitei",
+      name: "노보리베츠 세키스이테이",
+      nameEn: "Noboribetsu Sekisuitei",
+      country: "일본",
+      city: "노보리베츠",
+      keyword: "눈탕",
+      hid: "301720",
+      ids: { coupangtravel: "", tripcom: "2944884", hotelscombined: "352601" }, // #23 트립닷컴 hotelId(2026-12-28 kr.trip.com 확인) · 호텔스컴바인 h352601 리다이렉트 숙소명 일치 확인 · 쿠팡트래블 미조회 → 준비중
+      img: "images/23_noboribetsu.jpg",
+      images: ["images/23_noboribetsu.jpg", "images/23_noboribetsu_2.jpg"],
+      desc: "삿포로에서 버스로 2시간, 숲에 둘러싸인 유황천 료칸 — 7층 하늘 노천탕과 8층 통창 대욕장",
+      tags: ["하늘 노천탕", "유황천", "전세탕 5실"],
+      themes: ["onsen", "view"],
+      points: [
+        "JR 삿포로역 북쪽 출구 14:00 셔틀버스(약 2시간, 사전 예약제) · 신치토세 공항 14:30·17:00",
+        "7층 하늘 노천탕 — 바위탕·히노키탕·도자기탕, 8층 대욕장 통창으로 펼쳐지는 산 풍경",
+        "뿌옇고 매끈한 유황천 — 밤새 언제든 이용 가능(새벽 3시~밤 2시)",
+        "5실 전세탕, 셰프가 바로 구워주는 라이브 뷔페(스테이크·해산물덮밥)"
+      ],
+      tip: "셔틀버스와 전세탕은 사전 예약제예요. 전세탕은 유료라 체크인 전에 확인해 보세요.",
+      reel: "https://www.instagram.com/reel/DhZ_rfVS41p/",
+      rank: 23,
+      isNew: true,
+      newLabel: "NEW · 12/26 추가"
+    },
+    {
+      num: 24,
+      slug: "kawaguchiko-kukuna",
+      name: "더 쿠쿠나 가와구치코",
+      nameEn: "THE KUKUNA",
+      country: "일본",
+      city: "가와구치코",
+      keyword: "후지",
+      hid: "267372",
+      ids: { coupangtravel: "", tripcom: "1497241", hotelscombined: "372785" }, // #24 트립닷컴 hotelId(2026-12-28 kr.trip.com 확인) · 호텔스컴바인 h372785 리다이렉트 숙소명 일치 확인 · 쿠팡트래블 미조회 → 준비중
+      img: "images/24_kawaguchiko.jpg",
+      images: ["images/24_kawaguchiko.jpg", "images/24_kawaguchiko_2.jpg"],
+      desc: "가와구치코 호수 바로 앞, 호수와 이어진 9층 하늘 노천탕에서 후지산을 바라보는 온천 리조트",
+      tags: ["인피니티 노천탕", "후지산 뷰", "전 객실 테라스"],
+      themes: ["onsen", "view"],
+      points: [
+        "가와구치코 호수 북안 — 가와구치코역 셔틀버스 약 5분(15:00~21:00, 사전 연락), 주차 무료",
+        "9층 하늘 노천탕 — 호수와 이어진 인피니티 노천탕 (15:00~25:00 / 5:00~10:00)",
+        "전 객실 레이크뷰·후지산 뷰·테라스, 전망관 객실은 테라스 온천 노천탕·족욕",
+        "서양식 창작 요리 하프 뷔페와 셰프가 눈앞에서 굽는 철판구이(스테이크·해산물)"
+      ],
+      tip: "셔틀버스는 미리 연락해야 하고, 노천탕은 남녀 교대 운영이에요. 이용 시간은 현장 안내를 확인하세요.",
+      reel: "https://www.instagram.com/reel/DhckcsEyFFa/",
+      rank: 24,
+      isNew: true,
+      newLabel: "NEW · 12/27 추가"
     }
   ],
 
