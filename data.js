@@ -1,8 +1,12 @@
 /* ============================================================
-   StayPick (스테이픽) — 콘텐츠 데이터
+   StayPick — 3채널(스테이픽 · 트립픽 · 트립픽미) 통합 여행 허브 콘텐츠 데이터
    ------------------------------------------------------------
-   · hotels : 숙소 24곳 (#01 ~ #24). #21·#22는 2026-12-25, #23은 2026-12-26, #24는 2026-12-27 추가분.
+   · hotels : 숙소 25곳 (#01 ~ #25). #21·#22는 2026-12-25, #23은 2026-12-26, #24는 2026-12-27 추가분.
+              #25 쏠비치 삼척은 2026-12-28 트립픽(@trippickup) 첫 숙소(channel: "trippick").
+   · channel: 숙소를 소개한 채널 키 — "staypick" | "trippick" | "trippickme" (config.js channels 와 일치).
+               채널 필터·채널 배지·전용 주소 ?ch= 에서 사용합니다.
    · spotlight : 상단 고정 '🔥 방금 릴스에 나온 숙소' 영역에 띄울 숙소 번호 (최신 릴스 순, 첫 번째 = 메인 카드).
+                 채널 전용 주소(?ch=)로 들어오면 그 채널의 최신 숙소를 우선 표시합니다(app.js).
    · img / images : 대표 사진(img, 첫 장) + 갤러리 사진 배열(images, 첫 장 = img).
                     2장 이상이면 카드 캐러셀·상세 썸네일 갤러리로 표시됩니다.
    · deals  : 할인코드·이벤트 6개 제휴사 (링크·코드는 config.js)
@@ -14,7 +18,7 @@
    · '최저가' 표현은 쓰지 않습니다.
    · 아고다 링크는 hid 로 자동 생성됩니다 (config.js partners.agoda).
    · themes 값: onsen | station | family | view | infinity
-   · rank: 스테이픽이 소개한 순서 (인기순 정렬 = 이 순서)
+   · rank: 먼저 소개한 순서 (인기순 정렬 = 이 순서)
    ============================================================ */
 window.STAYPICK_DATA = {
   themes: [
@@ -23,7 +27,9 @@ window.STAYPICK_DATA = {
     { id: "station", label: "역 도보권" },
     { id: "family", label: "가족" },
     { id: "view", label: "뷰맛집" },
-    { id: "infinity", label: "인피니티풀" }
+    { id: "infinity", label: "인피니티풀" },
+    { id: "pool", label: "온수풀·스파" },
+    { id: "hocance", label: "호캉스" }
   ],
 
   /* 상단 고정 '🔥 방금 릴스에 나온 숙소' — 최신 릴스 순. 첫 번째가 메인 카드, 나머지가 서브 카드. */
@@ -32,6 +38,7 @@ window.STAYPICK_DATA = {
   hotels: [
     {
       num: 1,
+      channel: "staypick",
       slug: "kyoto-onyado-nono",
       name: "온야도 노노 교토 시치조",
       nameEn: "Onyado Nono Kyoto Shichijo",
@@ -56,6 +63,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 2,
+      channel: "staypick",
       slug: "sapporo-granbell",
       name: "그랑벨 호텔 스스키노",
       nameEn: "Granbell Hotel Susukino",
@@ -80,6 +88,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 3,
+      channel: "staypick",
       slug: "danang-sala-beach",
       name: "살라 다낭 비치 호텔",
       nameEn: "Sala Danang Beach Hotel",
@@ -104,6 +113,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 4,
+      channel: "staypick",
       slug: "busan-grand-josun",
       name: "그랜드 조선 부산",
       nameEn: "Grand Josun Busan",
@@ -128,6 +138,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 5,
+      channel: "staypick",
       slug: "tokyo-kodenmacho",
       name: "도미 인 프리미엄 도쿄 코덴마초",
       nameEn: "Dormy Inn Premium Tokyo Kodenmacho",
@@ -152,6 +163,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 6,
+      channel: "staypick",
       slug: "osaka-namba-candeo",
       name: "칸데오 호텔스 오사카 난바",
       nameEn: "Candeo Hotels Osaka Namba",
@@ -176,6 +188,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 7,
+      channel: "staypick",
       slug: "daejeon-lotte-city",
       name: "롯데시티호텔 대전",
       nameEn: "Lotte City Hotel Daejeon",
@@ -200,6 +213,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 8,
+      channel: "staypick",
       slug: "osaka-hinode",
       name: "오사카 히노데 호텔 닛폰바시",
       nameEn: "Hinode Hotel Nipponbashi",
@@ -224,6 +238,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 9,
+      channel: "staypick",
       slug: "tokyo-roppongi-candeo",
       name: "칸데오 호텔 도쿄 롯폰기",
       nameEn: "Candeo Hotels Tokyo Roppongi",
@@ -248,6 +263,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 10,
+      channel: "staypick",
       slug: "fukuoka-mitsui-gion",
       name: "미쓰이 가든 호텔 후쿠오카 기온",
       nameEn: "Mitsui Garden Hotel Fukuoka Gion",
@@ -272,6 +288,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 11,
+      channel: "staypick",
       slug: "okinawa-hyatt-seragaki",
       name: "하얏트 리젠시 세라가키 아일랜드 오키나와",
       nameEn: "Hyatt Regency Seragaki Island Okinawa",
@@ -296,6 +313,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 12,
+      channel: "staypick",
       slug: "jeju-grand-josun",
       name: "그랜드 조선 제주",
       nameEn: "Grand Josun Jeju",
@@ -320,6 +338,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 13,
+      channel: "staypick",
       slug: "nhatrang-vinpearl-bay",
       name: "빈펄 리조트 앤 스파 나트랑 베이",
       nameEn: "Vinpearl Resort & Spa Nha Trang Bay",
@@ -344,6 +363,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 14,
+      channel: "staypick",
       slug: "phuquoc-sunset-beach",
       name: "선셋 비치 리조트 앤 스파 - 비치프런트 파이럿 파이어 쇼",
       nameEn: "Sunset Beach Resort & Spa",
@@ -368,6 +388,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 15,
+      channel: "staypick",
       slug: "bangkok-terminal21",
       name: "그랜드 센터 포인트 호텔 터미널 21",
       nameEn: "Grande Centre Point Hotel Terminal 21",
@@ -392,6 +413,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 16,
+      channel: "staypick",
       slug: "taipei-midtown-richardson",
       name: "호텔 미드타운 리차드슨",
       nameEn: "Hotel Midtown Richardson",
@@ -416,6 +438,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 17,
+      channel: "staypick",
       slug: "singapore-marina-bay-sands",
       name: "마리나 베이 샌즈",
       nameEn: "Marina Bay Sands",
@@ -440,6 +463,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 18,
+      channel: "staypick",
       slug: "hongkong-iclub-sheungwan",
       name: "아이클럽 셩완 호텔",
       nameEn: "iclub Sheung Wan Hotel",
@@ -464,6 +488,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 19,
+      channel: "staypick",
       slug: "guam-dusit-thani",
       name: "두짓타니 괌 리조트",
       nameEn: "Dusit Thani Guam Resort",
@@ -488,6 +513,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 20,
+      channel: "staypick",
       slug: "yufuin-hoteiya",
       name: "유후인 호테이야",
       nameEn: "Yufuin Hoteiya",
@@ -512,6 +538,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 21,
+      channel: "staypick",
       slug: "beppu-amanek-yulare",
       name: "AMANEK 벳푸 YULA-RE",
       nameEn: "AMANEK Beppu YULA-RE",
@@ -538,6 +565,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 22,
+      channel: "staypick",
       slug: "hakone-yumoto-fujiya",
       name: "유모토 후지야 호텔",
       nameEn: "Yumoto Fujiya Hotel",
@@ -564,6 +592,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 23,
+      channel: "staypick",
       slug: "noboribetsu-sekisuitei",
       name: "노보리베츠 세키스이테이",
       nameEn: "Noboribetsu Sekisuitei",
@@ -591,6 +620,7 @@ window.STAYPICK_DATA = {
     },
     {
       num: 24,
+      channel: "staypick",
       slug: "kawaguchiko-kukuna",
       name: "더 쿠쿠나 가와구치코",
       nameEn: "THE KUKUNA",
@@ -615,6 +645,33 @@ window.STAYPICK_DATA = {
       rank: 24,
       isNew: true,
       newLabel: "NEW · 12/27 추가"
+    },
+    {
+      num: 25,
+      channel: "trippick",
+      slug: "samcheok-sol-beach",
+      name: "쏠비치 삼척",
+      nameEn: "Sol Beach Samcheok",
+      country: "한국",
+      city: "강원 삼척",
+      keyword: "삼척",
+      hid: "",
+      ids: { coupangtravel: "jP523Ht2w8", tripcom: "", hotelscombined: "" }, // #25 트립픽 첫 숙소(2026-12-28 12:03 게시) · 쿠팡트래블 단축 링크만 확인(상품ID 10000010725728, 웃니 비서 보고 기준) → 아고다 hid·트립닷컴·호텔스컴바인 ID 미보유 → 준비중
+      img: "images/hotel25_samcheok.jpg",
+      images: ["images/hotel25_samcheok.jpg"],
+      desc: "동해 바다 앞 겨울 실내 온수풀·야외 스파·오션뷰 리조트",
+      tags: ["실내 온수풀", "야외 스파", "오션뷰"],
+      themes: ["view", "family", "pool", "hocance"],
+      points: [
+        "동해 바다를 마주한 오션뷰 리조트 — 오션뷰·테라스 객실과 프라이빗 비치",
+        "사계절 실내 워터파크 '오션플레이' — 실내존(아쿠아풀·바데풀·키즈풀 등)은 계절과 관계없이 운영",
+        "야외 스파 운영 — 물놀이 시설별 운영 여부·시간·요금은 공식 안내 확인"
+      ],
+      tip: "오션플레이 운영 시간·요금과 야외 시설 운영 여부는 시즌·현장 상황에 따라 달라지니 방문 전 공식 안내를 확인하세요.",
+      reel: "https://www.instagram.com/trippickup/reel/DhefgpbvCyC/",
+      rank: 25,
+      isNew: true,
+      newLabel: "NEW · 12/28 추가"
     }
   ],
 

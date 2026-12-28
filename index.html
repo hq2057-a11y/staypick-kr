@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14213D">
-<meta name="description" content="한국인이 자주 찾는 인기 숙소 24곳과 제휴 할인코드·이벤트, 투어·교통패스, 여행 준비물을 한곳에서 확인하는 통합 여행 허브.">
+<meta name="description" content="스테이픽·트립픽·트립픽미 3채널에서 소개한 한국인 인기 숙소 25곳과 제휴 할인코드·이벤트, 투어·교통패스, 여행 준비물을 한곳에서 확인하는 통합 여행 허브.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="StayPick 스테이픽 — 한국인 인기 숙소·할인코드·여행 꿀템 허브">
-<meta property="og:description" content="한국인이 자주 찾는 숙소 24곳 · 제휴 할인 페이지 6곳 · 투어·패스 · 여행 준비물을 한 번에.">
-<title>StayPick 스테이픽 — 한국인 인기 숙소·할인코드·여행 꿀템 허브</title>
+<meta property="og:title" content="StayPick 통합 여행 허브 — 스테이픽 · 트립픽 · 트립픽미">
+<meta property="og:description" content="스테이픽·트립픽·트립픽미 3채널의 인기 숙소 25곳 · 제휴 할인 페이지 6곳 · 투어·패스 · 여행 준비물을 한 번에.">
+<title>StayPick 통합 여행 허브 — 스테이픽 · 트립픽 · 트립픽미</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="styles.css">
@@ -53,23 +53,28 @@
       <div class="spotlight-head">
         <p class="spotlight-kicker">JUST ON REELS</p>
         <h2 class="spotlight-title" id="spotlightTitle"><span aria-hidden="true">🔥</span> 방금 릴스에 나온 숙소</h2>
-        <p class="spotlight-sub">스테이픽 릴스에서 막 소개한 숙소를 맨 위에 모았어요.</p>
+        <p class="spotlight-sub" id="spotlightSub">방금 릴스에서 소개한 숙소를 맨 위에 모았어요.</p>
+        <p class="spotlight-notice" id="spotlightNotice" hidden></p>
       </div>
       <div class="spotlight-grid" id="spotlightGrid"></div>
     </section>
 
     <div class="hero">
-      <p class="hero-eyebrow">STAYPICK · 숙소 모음</p>
+      <p class="hero-eyebrow" data-hero-eyebrow>스테이픽 · 트립픽 · 트립픽미 통합 여행 허브</p>
       <h1 class="hero-title" data-hero-title>한국인이 자주 찾는 숙소를 한곳에</h1>
-      <p class="hero-sub" data-hero-sub>위치·후기·가성비를 따져 고른 숙소 24곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.</p>
+      <p class="hero-sub" data-hero-sub>스테이픽·트립픽·트립픽미 3채널에서 소개한 숙소 25곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.</p>
       <div class="hero-stats">
-        <span class="hero-stat"><b id="statHotels">24</b>곳 숙소</span>
+        <span class="hero-stat"><b id="statHotels">25</b>곳 숙소</span>
         <span class="hero-stat"><b id="statDeals">6</b>개 제휴사</span>
         <span class="hero-stat"><b id="statTours">15</b>개 투어·패스 자리</span>
       </div>
     </div>
 
     <div class="filters">
+      <div class="chip-row">
+        <span class="chip-label" id="channelLabel">채널</span>
+        <div class="chips" id="channelChips" role="group" aria-labelledby="channelLabel"></div>
+      </div>
       <div class="chip-row">
         <span class="chip-label" id="countryLabel">나라</span>
         <div class="chips" id="countryChips" role="group" aria-labelledby="countryLabel"></div>
@@ -93,7 +98,7 @@
     <div class="grid" id="hotelGrid"></div>
     <div class="empty" id="hotelEmpty" hidden>
       <strong>검색 조건에 맞는 숙소가 없어요</strong>
-      검색어나 나라·테마 필터를 바꿔 보세요.
+      검색어나 채널·나라·테마 필터를 바꿔 보세요.
       <div><button class="btn btn-ghost btn-sm" type="button" id="resetFilters">필터 초기화</button></div>
     </div>
   </section>
@@ -150,6 +155,8 @@
     <p style="margin:0" data-price-note>날짜별 요금·빈 방은 각 예약 페이지에서 확인할 수 있습니다.</p>
     <p style="margin:6px 0 0">숙소 정보 기준일: <b data-checked>2026.12 확인</b> · 가격·평점·후기 수는 표시하지 않습니다.</p>
     <div class="footer-links" id="footerLinks"></div>
+    <p class="footer-channels-label">인스타그램 채널</p>
+    <div class="footer-channels" id="footerChannels" aria-label="스테이픽·트립픽·트립픽미 인스타그램 채널"></div>
     <p class="footer-copy">© <span id="year">2026</span> <span data-site-name>StayPick</span>. All rights reserved.</p>
   </div>
 </footer>

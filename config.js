@@ -1,5 +1,5 @@
 /* ============================================================
-   StayPick (스테이픽) — 사이트 설정 파일
+   StayPick — 3채널(스테이픽 · 트립픽 · 트립픽미) 통합 여행 허브 사이트 설정 파일
    ------------------------------------------------------------
    · 사이트 이름, 6개 제휴사 ID·링크, SNS 링크를 여기서 한 번에 관리합니다.
    · 이 파일만 고치면 index.html / data.js / app.js 는 손대지 않아도 됩니다.
@@ -8,10 +8,12 @@
 window.STAYPICK_CONFIG = {
   /* 1) 브랜드 — 이름은 이 두 줄만 바꾸면 사이트 전체(헤더·제목·푸터)에 반영됩니다. */
   siteName: "StayPick",
-  siteNameKo: "스테이픽",
-  tagline: "한국인 인기 숙소 · 할인코드 · 투어·여행 꿀템 통합 허브",
+  siteNameKo: "통합 여행 허브",
+  tagline: "스테이픽 · 트립픽 · 트립픽미",
+  heroEyebrow: "스테이픽 · 트립픽 · 트립픽미 통합 여행 허브",
   heroTitle: "한국인이 자주 찾는 숙소를 한곳에",
-  heroSub: "위치·후기·가성비를 따져 고른 숙소 24곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.",
+  heroSub: "스테이픽·트립픽·트립픽미 3채널에서 소개한 숙소 25곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.",
+  spotlightSub: "방금 릴스에서 소개한 숙소를 맨 위에 모았어요.",
 
   /* 2) 제휴 고지 (모든 탭 상단·푸터·숙소 상세에 표시) */
   disclaimer: "*안내되는 링크는 제휴 링크로, 예약·구매 시 일정액의 수수료를 제공받습니다.",
@@ -26,6 +28,15 @@ window.STAYPICK_CONFIG = {
     threads: "https://www.threads.com/@staypic79",
     youtube: "",
     facebook: ""
+  },
+
+  /* 4-2) 3채널 — 스테이픽 · 트립픽 · 트립픽미
+     key는 data.js hotels[].channel 값이자 채널 전용 주소의 ?ch= 값과 같습니다.
+     (예: ?ch=staypick | ?ch=trippick | ?ch=trippickme) */
+  channels: {
+    staypick: { name: "스테이픽", handle: "@staypic79", url: "https://www.instagram.com/staypic79/" },
+    trippick: { name: "트립픽", handle: "@trippickup", url: "https://www.instagram.com/trippickup/" },
+    trippickme: { name: "트립픽미", handle: "@trippickme", url: "https://www.instagram.com/trippickme/" }
   },
 
   /* 5) 제휴사 6곳
