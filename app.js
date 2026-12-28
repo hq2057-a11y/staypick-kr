@@ -1,7 +1,6 @@
 /* ============================================================
-   StayPick — 3채널(스테이픽 · 트립픽 · 트립픽미) 통합 여행 허브 앱 로직
-   검색 · 채널/나라/테마 필터 · 정렬 · 탭 전환 · 상세 모달/드로어 · 복사 토스트 · 해시 라우팅
-   채널 전용 주소: ?ch=staypick | ?ch=trippick | ?ch=trippickme
+   StayPick (스테이픽) — 앱 로직
+   검색 · 필터 · 정렬 · 탭 전환 · 상세 모달/드로어 · 복사 토스트 · 해시 라우팅
    해시: #hotels #deals #tours #gear #hotel-21 (숙소 상세 바로 열기)
    ============================================================ */
 (function () {
@@ -20,7 +19,6 @@
   var state = {
     tab: "hotels",
     q: "",
-    channel: "all",
     country: "전체",
     theme: "all",
     sort: "latest",
@@ -49,27 +47,6 @@
   function findHotel(num) {
     for (var i = 0; i < HOTELS.length; i++) if (HOTELS[i].num === num) return HOTELS[i];
     return null;
-  }
-
-  /* ---------- channel helpers (스테이픽 · 트립픽 · 트립픽미) ---------- */
-  function channelDef(key) {
-    var chs = CFG.channels || {};
-    if (key && chs[key]) return chs[key];
-    return chs.staypick || { name: "스테이픽", handle: "@staypic79", url: "https://www.instagram.com/staypic79/" };
-  }
-  function hotelChannel(h) { return (h && h.channel) || "staypick"; }
-  function channelName(key) { return channelDef(key).name || key; }
-  function channelHotels(key) {
-    return HOTELS.filter(function (h) { return hotelChannel(h) === key; })
-      .sort(function (a, b) { return b.num - a.num; }); // 최신 번호 순
-  }
-  function channelHasHotels(key) {
-    if (!key || key === "all") return true;
-    return HOTELS.some(function (h) { return hotelChannel(h) === key; });
-  }
-  function channelBadgeHtml(h) {
-    var k = hotelChannel(h);
-    return '<span class="channel-badge" data-channel-badge="' + esc(k) + '">' + esc(channelName(k)) + "</span>";
   }
 
   /* ---------- photo gallery / carousel helpers ---------- */
@@ -203,7 +180,6 @@
     $$("[data-checked]").forEach(function (el) { el.textContent = CFG.dataCheckedLabel || ""; });
     $$("[data-hero-title]").forEach(function (el) { el.textContent = CFG.heroTitle || ""; });
     $$("[data-hero-sub]").forEach(function (el) { el.textContent = CFG.heroSub || ""; });
-    $$("[data-hero-eyebrow]").forEach(function (el) { el.textContent = CFG.heroEyebrow || ""; });
     document.title = site + (ko ? " " + ko : "") + " — " + (CFG.tagline || "");
     var y = $("#year"); if (y) y.textContent = String(new Date().getFullYear());
 
@@ -229,15 +205,6 @@
       links.push('<a href="#hotels">숙소 전체 보기</a>');
       links.push('<a href="#top" data-top="1">맨 위로 ↑</a>');
       foot.innerHTML = links.join("");
-    }
-    // 채널 3곳 링크 (푸터)
-    var fch = $("#footerChannels");
-    if (fch) {
-      var chs = CFG.channels || {};
-      fch.innerHTML = Object.keys(chs).map(function (k) {
-        var c = chs[k] || {};
-        return '<a href="' + esc(c.url || "") + '" target="_blank" rel="noopener"><span class="fch-name">' + esc(c.name || k) + '</span> <span class="fch-handle">' + esc(c.handle || "") + "</span> ↗</a>";
-      }).join("");
     }
   }
 
@@ -289,14 +256,9 @@
   }
   function matchCountry(h) { return state.country === "전체" || h.country === state.country; }
   function matchTheme(h) { return state.theme === "all" || (h.themes || []).indexOf(state.theme) >= 0; }
-  function matchChannel(h) {
-    if (state.channel === "all") return true;
-    if (!channelHasHotels(state.channel)) return true; // 아직 숙소가 0곳인 채널이면 전체 목록을 그대로 보여 줌
-    return hotelChannel(h) === state.channel;
-  }
 
   function filteredHotels() {
-    var list = HOTELS.filter(function (h) { return matchChannel(h) && matchCountry(h) && matchTheme(h) && matchQuery(h); });
+    var list = HOTELS.filter(function (h) { return matchCountry(h) && matchTheme(h) && matchQuery(h); });
     return list.sort(function (a, b) {
       if (state.sort === "number") return a.num - b.num;
       if (state.sort === "popular") return (a.rank || 99) - (b.rank || 99);
@@ -312,30 +274,17 @@
     return out;
   }
   function renderChips() {
-    var cEl = $("#countryChips"), tEl = $("#themeChips"), chEl = $("#channelChips");
+    var cEl = $("#countryChips"), tEl = $("#themeChips");
     if (!cEl || !tEl) return;
-
-    // 채널 칩 (전체 · 스테이픽 · 트립픽 · 트립픽미) — 나라 칩 위에 표시
-    if (chEl) {
-      var keys = Object.keys(CFG.channels || {});
-      if (!keys.length) keys = ["staypick", "trippick", "trippickme"];
-      var cch = ['<button type="button" class="chip' + (state.channel === "all" ? " active" : "") + '" data-channel="all" aria-pressed="' + (state.channel === "all") + '">전체 <span class="cnt">' + HOTELS.filter(function (h) { return matchCountry(h) && matchTheme(h) && matchQuery(h); }).length + "</span></button>"];
-      keys.forEach(function (k) {
-        var n = HOTELS.filter(function (h) { return hotelChannel(h) === k && matchCountry(h) && matchTheme(h) && matchQuery(h); }).length;
-        cch.push('<button type="button" class="chip channel-chip' + (state.channel === k ? " active" : "") + (n === 0 ? " is-empty" : "") + '" data-channel="' + esc(k) + '" aria-pressed="' + (state.channel === k) + '">' + esc(channelName(k)) + ' <span class="cnt">' + n + "</span></button>");
-      });
-      chEl.innerHTML = cch.join("");
-    }
-
-    var ch = ['<button type="button" class="chip' + (state.country === "전체" ? " active" : "") + '" data-country="전체" aria-pressed="' + (state.country === "전체") + '">전체 <span class="cnt">' + HOTELS.filter(function (h) { return matchChannel(h) && matchTheme(h) && matchQuery(h); }).length + "</span></button>"];
+    var ch = ['<button type="button" class="chip' + (state.country === "전체" ? " active" : "") + '" data-country="전체" aria-pressed="' + (state.country === "전체") + '">전체 <span class="cnt">' + HOTELS.filter(function (h) { return matchTheme(h) && matchQuery(h); }).length + "</span></button>"];
     countryList().forEach(function (c) {
-      var n = HOTELS.filter(function (h) { return h.country === c && matchChannel(h) && matchTheme(h) && matchQuery(h); }).length;
+      var n = HOTELS.filter(function (h) { return h.country === c && matchTheme(h) && matchQuery(h); }).length;
       ch.push('<button type="button" class="chip' + (state.country === c ? " active" : "") + '" data-country="' + esc(c) + '" aria-pressed="' + (state.country === c) + '">' + esc(c) + ' <span class="cnt">' + n + "</span></button>");
     });
     cEl.innerHTML = ch.join("");
 
     var th = THEMES.map(function (t) {
-      var n = HOTELS.filter(function (h) { return (t.id === "all" || (h.themes || []).indexOf(t.id) >= 0) && matchChannel(h) && matchCountry(h) && matchQuery(h); }).length;
+      var n = HOTELS.filter(function (h) { return (t.id === "all" || (h.themes || []).indexOf(t.id) >= 0) && matchCountry(h) && matchQuery(h); }).length;
       return '<button type="button" class="chip' + (state.theme === t.id ? " active" : "") + '" data-theme="' + esc(t.id) + '" aria-pressed="' + (state.theme === t.id) + '">' + esc(t.label) + ' <span class="cnt">' + n + "</span></button>";
     });
     tEl.innerHTML = th.join("");
@@ -349,109 +298,18 @@
     }).join("") + "</ul>";
   }
 
-  /* ---------- render: spotlight (🔥 방금 릴스에 나온 숙소) ---------- */
-  function newFlagHtml(h) {
-    if (!h.isNew) return "";
-    return '<span class="new-flag">' + esc(h.newLabel || "NEW · 12/25 추가") + "</span>";
-  }
-
-  /* 카드 대표 버튼 — 아고다 링크가 없으면 쿠팡트래블 등 연결된 제휴 링크로 바로 이동 */
-  function primaryCta(h, size, mode) {
-    var url = getHotelPartnerUrl("agoda", h);
-    var label = mode === "spot" ? "아고다 바로 확인 ↗" : "날짜별 요금·빈 방 확인";
-    if (!url) {
-      for (var i = 0; i < OTA_KEYS.length; i++) {
-        var k = OTA_KEYS[i];
-        var u = getHotelPartnerUrl(k, h);
-        if (u) {
-          url = u;
-          label = partnerName(k) + (mode === "spot" ? " 바로 확인 ↗" : "에서 확인 ↗");
-          break;
-        }
-      }
-    }
-    if (!url) return '<span class="btn btn-primary is-disabled' + size + '" aria-disabled="true">예약 링크 준비중</span>';
-    return '<a class="btn btn-primary' + size + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored">' + esc(label) + "</a>";
-  }
-
-  function spotlightCard(num, idx) {
-    var h = findHotel(num);
-    if (!h) return "";
-    var imgs = hotelImages(h);
-    var isMain = idx === 0;
-    var size = isMain ? "" : " btn-sm";
-    var cta = primaryCta(h, size, "spot");
-    return '' +
-      '<article class="spot-card ' + (isMain ? "is-main" : "is-sub") + '" data-num="' + h.num + '">' +
-        '<button class="spot-media" type="button" data-detail="' + h.num + '" aria-label="' + esc(h.name) + ' 사진 · 자세히 보기">' +
-          '<img src="' + esc(imgs[0] || h.img || "") + '" alt="' + esc(h.name) + ' 대표 사진" width="640" height="480" decoding="async">' +
-          '<span class="media-badges">' +
-            '<span class="badge-left"><span class="num-badge is-new">#' + pad2(h.num) + "</span>" + channelBadgeHtml(h) + "</span>" +
-            '<span class="spot-live">🔥 방금 릴스</span>' +
-          "</span>" +
-        "</button>" +
-        '<div class="spot-body">' +
-          '<p class="spot-meta"><span class="spot-loc">' + esc(h.country) + " · " + esc(h.city) + '</span><span class="spot-key">댓글 키워드 ‘' + esc(h.keyword) + "’</span></p>" +
-          '<h3 class="spot-title"><button type="button" data-detail="' + h.num + '">' + esc(h.name) + "</button></h3>" +
-          '<p class="spot-desc">' + esc(h.desc) + "</p>" +
-          '<div class="tag-row spot-tags">' + (h.tags || []).map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>" +
-          '<div class="spot-actions">' + cta +
-            '<button class="btn btn-ghost' + size + '" type="button" data-detail="' + h.num + '">자세히 보기</button>' +
-          "</div>" +
-        "</div>" +
-      "</article>";
-  }
-
-  function spotlightNums() {
-    if (state.channel !== "all") {
-      var list = channelHotels(state.channel);
-      if (list.length) return list.slice(0, 2).map(function (h) { return h.num; }); // 해당 채널의 최신 2곳
-      return (DATA.spotlight || []).slice(0, 2); // 아직 숙소가 0곳이면 전체 최신 스포트라이트를 그대로
-    }
-    return DATA.spotlight || [];
-  }
-
-  function renderSpotlight() {
-    var wrap = $("#spotlight"), grid = $("#spotlightGrid");
-    if (!wrap || !grid) return;
-    var nums = spotlightNums();
-    var html = nums.map(spotlightCard).filter(Boolean).join("");
-    if (!html) { wrap.hidden = true; return; }
-    grid.innerHTML = html;
-
-    var ch = state.channel;
-    var noHotels = ch !== "all" && !channelHasHotels(ch);
-    var chNm = ch !== "all" ? channelName(ch) : "";
-    var titleEl = $("#spotlightTitle"), subEl = $("#spotlightSub"), noticeEl = $("#spotlightNotice");
-    if (titleEl) {
-      titleEl.innerHTML = '<span aria-hidden="true">🔥</span> ' + esc(ch === "all" ? "방금 릴스에 나온 숙소" : chNm + " 방금 릴스에 나온 숙소");
-    }
-    if (subEl) {
-      subEl.textContent = (ch === "all" || noHotels)
-        ? (CFG.spotlightSub || "방금 릴스에서 소개한 숙소를 맨 위에 모았어요.")
-        : chNm + " 릴스에서 소개한 숙소를 맨 위에 모았어요.";
-    }
-    if (noticeEl) {
-      if (noHotels) {
-        noticeEl.textContent = chNm + " 신규 릴스 숙소를 순서대로 등록 중이에요 · 지금은 전체 최신 릴스 숙소를 보여 드려요.";
-        noticeEl.hidden = false;
-      } else {
-        noticeEl.textContent = "";
-        noticeEl.hidden = true;
-      }
-    }
-    wrap.hidden = false;
-  }
-
   function hotelCard(h) {
-    var cta = primaryCta(h, "", "card");
+    var agoda = getHotelPartnerUrl("agoda", h);
+    var cta = agoda
+      ? '<a class="btn btn-primary" href="' + esc(agoda) + '" target="_blank" rel="noopener sponsored">날짜별 요금·빈 방 확인</a>'
+      : '<span class="btn btn-primary is-disabled" aria-disabled="true">예약 링크 준비중</span>';
     var imgs = hotelImages(h);
     var n = imgs.length;
     var badges = '<div class="media-badges">' +
-        '<span class="badge-left"><span class="num-badge' + (h.isNew ? " is-new" : "") + '">#' + pad2(h.num) + "</span>" + channelBadgeHtml(h) + "</span>" +
+        '<span class="num-badge' + (h.isNew ? " is-new" : "") + '">#' + pad2(h.num) + "</span>" +
         '<span class="loc-pill">' + esc(h.country) + " · " + esc(h.city) + "</span>" +
       "</div>";
-    var newFlag = newFlagHtml(h);
+    var newFlag = h.isNew ? '<span class="new-flag">NEW · 12/25 추가</span>' : "";
     var media;
     if (n > 1) {
       media = '<div class="card-media has-gallery">' +
@@ -508,10 +366,9 @@
     bindTracks(grid);
     if (empty) empty.hidden = list.length !== 0;
     if (grid) grid.hidden = list.length === 0;
-    var sortNote = state.sort === "popular" ? " · 인기순 = 먼저 소개한 순서" : "";
+    var sortNote = state.sort === "popular" ? " · 인기순 = 스테이픽이 먼저 소개한 순서" : "";
     if (sum) {
       var cond = [];
-      if (state.channel !== "all") cond.push(channelName(state.channel) + (channelHasHotels(state.channel) ? "" : " 준비 중"));
       if (state.country !== "전체") cond.push(state.country);
       if (state.theme !== "all") cond.push(themeLabel(state.theme));
       if (state.q.trim()) cond.push("‘" + state.q.trim() + "’");
@@ -686,7 +543,7 @@
     var imgs = hotelImages(h);
     var n = imgs.length;
     var numBadge = '<span class="num-badge' + (h.isNew ? " is-new" : "") + '">#' + pad2(h.num) + "</span>";
-    var newFlag = newFlagHtml(h);
+    var newFlag = h.isNew ? '<span class="new-flag">NEW · 12/25 추가</span>' : "";
     var mediaHtml;
     if (n > 1) {
       mediaHtml =
@@ -722,7 +579,6 @@
       mediaHtml +
       '<div class="sheet-body">' +
         '<div class="sheet-loc">' +
-          channelBadgeHtml(h) +
           '<span class="loc-chip">' + esc(h.country) + " · " + esc(h.city) + "</span>" +
           '<span class="loc-chip keyword">💬 댓글 키워드 ‘' + esc(h.keyword) + "’</span>" +
           themeChips +
@@ -856,10 +712,9 @@
 
     var resetBtn = $("#resetFilters");
     if (resetBtn) resetBtn.addEventListener("click", function () {
-      state.q = ""; state.channel = "all"; state.country = "전체"; state.theme = "all";
+      state.q = ""; state.country = "전체"; state.theme = "all";
       if (qInput) qInput.value = "";
       if (clearQ) clearQ.hidden = true;
-      renderSpotlight();
       renderHotels();
     });
 
@@ -871,7 +726,7 @@
         e.stopPropagation();
         return;
       }
-      var t = e.target && e.target.closest ? e.target.closest("[data-detail],[data-close],[data-copy-code],[data-copy-guide],[data-copy-link],[data-channel],[data-country],[data-theme],[data-tour-region],[data-tab],[data-top],[data-goto],[data-carousel-prev],[data-carousel-next],[data-gallery-prev],[data-gallery-next]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("[data-detail],[data-close],[data-copy-code],[data-copy-guide],[data-copy-link],[data-country],[data-theme],[data-tour-region],[data-tab],[data-top],[data-goto],[data-carousel-prev],[data-carousel-next],[data-gallery-prev],[data-gallery-next]") : null;
       if (!t) return;
 
       if (t.hasAttribute("data-goto")) {
@@ -910,12 +765,6 @@
       if (t.hasAttribute("data-close")) { closeModal(); return; }
       if (t.hasAttribute("data-tab")) { if (state.hotel) closeModal({ updateHash: false }); setTab(t.getAttribute("data-tab")); return; }
       if (t.hasAttribute("data-top")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      if (t.hasAttribute("data-channel")) {
-        state.channel = t.getAttribute("data-channel");
-        renderSpotlight();
-        renderHotels();
-        return;
-      }
       if (t.hasAttribute("data-country")) {
         state.country = t.getAttribute("data-country");
         renderHotels();
@@ -1041,24 +890,11 @@
   }
 
   /* ---------- init ---------- */
-  function initialChannel() {
-    try {
-      var ch = new URLSearchParams(location.search).get("ch");
-      if (!ch) return "all";
-      ch = String(ch).trim().toLowerCase();
-      if (ch === "all" || ch === "전체") return "all";
-      if ((CFG.channels || {})[ch]) return ch;
-    } catch (e) { /* URLSearchParams 미지원 등은 전체로 */ }
-    return "all";
-  }
-
   function init() {
     applyBranding();
-    state.channel = initialChannel();
     var sh = $("#statHotels"); if (sh) sh.textContent = String(HOTELS.length);
     var sd = $("#statDeals"); if (sd) sd.textContent = String((DATA.deals || []).length);
     var st = $("#statTours"); if (st) st.textContent = String((DATA.tours || []).length);
-    renderSpotlight();
     renderHotels();
     renderDeals();
     renderTours();
