@@ -1,7 +1,7 @@
 /* ============================================================
    StayPick (스테이픽) — 콘텐츠 데이터
    ------------------------------------------------------------
-   · hotels : 숙소 24곳 (#01 ~ #24). #21·#22는 2026-12-25 추가분, #23·#24는 2026-12-28 추가분.
+   · hotels : 숙소 29곳 (#01 ~ #29). #21·#22는 2026-12-25 추가분, #23·#24는 2026-12-28 추가분, #25~#29는 2026-12-29 추가분.
    · img / images : 대표 사진(img, 첫 장) + 갤러리 사진 배열(images, 첫 장 = img).
                     2장 이상이면 카드 캐러셀·상세 썸네일 갤러리로 표시됩니다.
    · deals  : 할인코드·이벤트 6개 제휴사 (링크·코드는 config.js)
@@ -607,6 +607,131 @@ window.STAYPICK_DATA = {
       tip: "겨울(12/1~4/23)에는 19층 인피니티풀이 쉬어요. 대신 지하 해수 사우나에서 바다를 보며 온탕을 즐겨 보세요. 통영 시내와는 차로 10분 남짓 떨어져 있어요.",
       reel: "https://www.instagram.com/reel/DhfJGGgycRL/",
       rank: 12.6
+    },
+    {
+      num: 25,
+      slug: "gyeongju-sonocalm",
+      name: "소노캄 경주",
+      nameEn: "Sono Calm Gyeongju",
+      country: "한국",
+      city: "경주",
+      keyword: "호수, 경주",
+      hid: "408401",
+      ids: { coupangtravel: "jSwJc8Y9sa", tripcom: "3727063", hotelscombined: "600606", yeogi: "https://3ha.in/r/1204639", nol: "https://nolmate.com/n/lFJcbS" }, // #25 쿠팡트래블 숙소 제휴 링크(디럭스 스위트A·상품 10000002416040, 2026-12-29 파트너스 Open API 발급·상품페이지명 '소노캄 경주' 확인) · 트립닷컴 hotelId 3727063 검증(2026-12-29) · 호텔스컴바인 h600606 검증(2026-12-29) · 여기어때 단축링크 1204639→yeogi 6577 '소노캄 경주' 확인(2026-12-29) · NOL mate 확보분(2026-12-29)
+      img: "images/25_gyeongju_sonocalm.jpg",
+      images: ["images/25_gyeongju_sonocalm.jpg"],
+      desc: "1,700억 투입 5성급 리뉴얼 리조트, 지하 680m 천연 온천수·보문호 뷰 야외 온천풀",
+      tags: ["천연 온천수", "보문호 야외 온천풀", "5성급 리뉴얼"],
+      themes: ["onsen", "infinity", "view", "family"],
+      points: [
+        "소노벨 경주가 1,700억 원을 들여 리뉴얼한 5성급 리조트 — 2025년 9월 소노캄 경주로 재개관 (417실)",
+        "지하 680m 약알칼리성 천연 온천수 — 웰니스 풀앤스파(실내외 수영장·야외 인피니티 풀)와 온천 사우나",
+        "보문관광단지 보문호 바로 앞 — 보문호 뷰 객실과 보문호를 바라보는 야외 온천풀",
+        "조식은 지하 1층 셰프스 키친 담음 뷔페 (07:00~10:00)"
+      ],
+      tip: "풀앤스파와 온천 사우나는 유료 시설이에요. 보문호 산책로와 보문관광단지가 바로 앞이라 저녁 산책하기 좋아요.",
+      reel: "https://www.instagram.com/reel/Dhht8ohyDRz/",
+      rank: 12.7
+    },
+    {
+      num: 26,
+      slug: "shikotsu-kohakunosho",
+      name: "시코쓰호 츠루가 별장 고하쿠노쇼",
+      nameEn: "Shikotsu Lake Tsuruga Villa Kohaku no Sho",
+      country: "일본",
+      city: "지토세",
+      keyword: "시코쓰호",
+      hid: "90771412",
+      ids: { coupangtravel: "", tripcom: "133686865", hotelscombined: "", yeogi: "https://3ha.in/r/1204651", nol: "" }, // #26 트립닷컴 hotelId 133686865(Lake Shikotsu Tsuruga Bessou Kohaku no sho, 치토세) 검증(2026-12-29) · 여기어때 단축링크 1204651→yeogi 4002880 '레이크 시코쓰 쓰루가 별장 고하쿠노쇼' 확인(2026-12-29) · 쿠팡트래블·호텔스컴바인 미입점(검색 0건)
+      img: "images/26_shikotsu_kohakunosho.jpg",
+      images: ["images/26_shikotsu_kohakunosho.jpg"],
+      desc: "2026년 8월 개관 24실 프라이빗 신상 온천 리조트, 전 객실 온천 내욕조·빙도축제 도보 약 250m",
+      tags: ["전 객실 온천 내욕조", "24실 프라이빗", "2026년 8월 개관"],
+      themes: ["onsen", "view", "family"],
+      points: [
+        "2026년 8월 10일 개관 — 시코쓰호 온천의 24실 프라이빗 리조트 (전 객실 온천 내욕조, 최소 51㎡)",
+        "대욕장 없이 모든 객실에 온천 욕조 — 시코쓰호 온천 탄산수소염천('미인의 탕'), 자매관 '미즈노우타' 대욕장 이용 가능",
+        "발효·숙성 가이세키 석식 '기쇼쿠', 일식 하프뷔페 조식",
+        "신치토세 공항에서 차로 약 40분 — 공항·JR 지토세역 무료 송영버스 운행(3일 전 19시까지 사전 예약)"
+      ],
+      tip: "대욕장이 없어 온천은 객실 욕조에서 즐겨요. 무료 송영버스는 이용 3일 전 오후 7시까지 미리 예약해야 해요.",
+      reel: "https://www.instagram.com/reel/DhhE_9iSbK7/",
+      rank: 12.8
+    },
+    {
+      num: 27,
+      slug: "jeju-hiddencliff",
+      name: "히든클리프 호텔&네이처",
+      nameEn: "Hidden Cliff Hotel & Nature",
+      country: "한국",
+      city: "서귀포",
+      keyword: "서귀포",
+      hid: "1199068",
+      ids: { coupangtravel: "jSaKjaXkku", tripcom: "5227006", hotelscombined: "2657251", yeogi: "https://3ha.in/r/1206613", nol: "" }, // #27 쿠팡트래블 숙소 제휴 링크(디럭스 트윈·상품 10000011405625, 2026-12-29 상품페이지명 '히든 클리프 호텔&네이쳐' 확인) · 트립닷컴 hotelId 5227006 검증(2026-12-29) · 호텔스컴바인 h2657251 검증(2026-12-29) · 아고다 hid 1199068(2026-12-29 확인) · 여기어때 단축링크 1206613→yeogi 9888 '히든 클리프 호텔 & 네이쳐' 확인(2026-12-30)
+      img: "images/27_jeju_hiddencliff.jpg",
+      images: ["images/27_jeju_hiddencliff.jpg"],
+      desc: "국내 최대 47m 사계절 온수 인피니티 풀과 180만 년 원시림·폭포를 품은 절벽 위 호텔",
+      tags: ["47m 인피니티풀", "사계절 온수풀", "원시림·폭포"],
+      themes: ["infinity", "view", "family"],
+      points: [
+        "계곡 절벽 위 국내 최대 47m 사계절 온수 인피니티 풀 — 180만 년 원시림과 폭포, 바다를 내려다보는 뷰",
+        "180만 년 원시림을 걷는 '히든 트레일' 산책로와 루프탑 바 '비욘드'",
+        "객실 250실 전 객실 발코니 — 중문관광단지까지 차로 5분, 제주공항에서 약 45분",
+        "레스토랑 3곳(파노라마 뷔페·비욘드 이탈리안·치치 델리&카페)과 키즈 플레이룸(09:00~21:00)"
+      ],
+      tip: "인피니티 풀은 유료 시설이고 조식도 별도 요금이에요. 색달해변이 1.4km 거리라 중문관광단지와 함께 묶기 좋아요.",
+      reel: "https://www.instagram.com/trippickup/reel/Dhh0gN9Aq32/",
+      rank: 12.9
+    },
+    {
+      num: 28,
+      slug: "cheongsong-sonobelle",
+      name: "소노벨 청송",
+      nameEn: "Sono Belle Cheongsong",
+      country: "한국",
+      city: "청송",
+      keyword: "청송",
+      hid: "13447792",
+      ids: { coupangtravel: "jRLxa5mrv2", tripcom: "14222658", hotelscombined: "4670353", yeogi: "https://3ha.in/r/1206617", nol: "" }, // #28 쿠팡트래블 숙소 제휴 링크(패밀리·상품 10000002653759, 2026-12-29 상품페이지명 '소노벨 청송' 확인) · 트립닷컴 hotelId 14222658 검증(2026-12-29) · 호텔스컴바인 h4670353 검증(2026-12-29) · 아고다 hid 13447792(2026-12-29 확인) · 여기어때 단축링크 1206617→yeogi 46348 '소노벨 청송' 확인(2026-12-30)
+      img: "images/28_cheongsong_sonobelle.jpg",
+      images: ["images/28_cheongsong_sonobelle.jpg"],
+      desc: "지하 1,000m 천연 온천수 솔샘온천, 히노끼 노천탕·통유리 숲뷰 실내탕과 주왕산 파크뷰",
+      tags: ["솔샘온천", "히노끼 노천탕", "주왕산 파크뷰"],
+      themes: ["onsen", "view", "family"],
+      points: [
+        "지하 1,000m 천연 온천수 '솔샘온천' — 행정안전부 '겨울철 찾기 좋은 온천 6선' 선정",
+        "히노끼 노천탕과 통유리 숲뷰 실내탕·사우나 (별도 요금)",
+        "주왕산 국립공원 자락 — 주왕산 파크뷰 객실, 대전사·주산지 관광과 가깝다",
+        "패밀리·스위트 중심 308실 리조트, 조식 뷔페 '수달래' (07:00~10:30)"
+      ],
+      tip: "솔샘온천과 사우나는 숙박객도 별도 요금이에요. 2027년 3월 15~19일에는 솔샘온천이 휴장한다고 안내돼 있어요.",
+      reel: "https://www.instagram.com/trippickup/reel/DhhEFdcAw0r/",
+      rank: 13.0
+    },
+    {
+      num: 29,
+      slug: "yangpyeong-bloomvista",
+      name: "블룸비스타",
+      nameEn: "Bloomvista",
+      country: "한국",
+      city: "양평",
+      keyword: "양평",
+      hid: "23098051",
+      ids: { coupangtravel: "jQwEEUUkxw", tripcom: "8580755", hotelscombined: "2219483", yeogi: "https://3ha.in/r/1206623", nol: "" }, // #29 쿠팡트래블 숙소 제휴 링크(스탠다드 더블·상품 10000002651339, 2026-12-29 상품페이지명 '블룸비스타호텔앤컨퍼런스' 확인) · 트립닷컴 hotelId 8580755 검증(2026-12-29) · 호텔스컴바인 h2219483 검증(2026-12-29) · 아고다 hid 23098051(2026-12-29 확인) · 여기어때 단축링크 1206623→yeogi 6833 '블룸비스타호텔앤컨퍼런스' 확인(2026-12-30)
+      img: "images/29_yangpyeong_bloomvista.jpg",
+      images: ["images/29_yangpyeong_bloomvista.jpg"],
+      desc: "남한강 뷰 스카이라운지 조식, 사우나, 야간 수변공원을 갖춘 근교 호캉스 호텔",
+      tags: ["남한강 뷰", "스카이라운지 조식", "수변공원"],
+      themes: ["view", "family"],
+      points: [
+        "남한강이 내려다보이는 스카이라운지에서 즐기는 조식 뷔페 (07:00~09:30)",
+        "사우나·피트니스 센터·농구장·키즈 클럽을 갖춘 290실 호텔",
+        "밤에는 조명이 켜지는 수변공원 산책, 양평역·터미널 순환 셔틀버스 운행",
+        "서울에서 차로 1시간 남짓 — 두물머리·용문사·양평 맛집과 가깝다"
+      ],
+      tip: "스카이라운지는 2026년 12월 30일~2027년 1월 17일 임시 운영 중단 안내가 있어요. 사우나는 별도 요금이에요.",
+      reel: "https://www.instagram.com/trippickup/reel/Dhgj0Lzv55N/",
+      rank: 13.1
     }
   ],
 
