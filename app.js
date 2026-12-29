@@ -299,10 +299,17 @@
   }
 
   function hotelCard(h) {
-    var agoda = getHotelPartnerUrl("agoda", h);
-    var cta = agoda
-      ? '<a class="btn btn-primary" href="' + esc(agoda) + '" target="_blank" rel="noopener sponsored">날짜별 요금·빈 방 확인</a>'
+    var activeCount = 0;
+    for (var ai = 0; ai < OTA_KEYS.length; ai++) {
+      if (getHotelPartnerUrl(OTA_KEYS[ai], h)) activeCount++;
+    }
+    var cta = activeCount > 0
+      ? '<button class="btn btn-primary" type="button" data-detail="' + h.num + '">예약처 비교·선택 (' + activeCount + '곳)</button>'
       : '<span class="btn btn-primary is-disabled" aria-disabled="true">예약 링크 준비중</span>';
+    var reelUrl = h.reel || h.reelUrl || "";
+    var secondary = reelUrl
+      ? '<a class="btn btn-ghost" href="' + esc(reelUrl) + '" target="_blank" rel="noopener">릴스 보기 ↗</a>'
+      : "";
     var imgs = hotelImages(h);
     var n = imgs.length;
     var badges = '<div class="media-badges">' +
@@ -350,8 +357,7 @@
           pointsHtml(h.points, 3) +
           '<p class="tip"><span class="tip-label">솔직 체크</span><span>' + esc(h.tip) + "</span></p>" +
           '<div class="card-meta"><span class="checked">' + esc(CFG.dataCheckedLabel || "") + "</span><span>요금은 예약 페이지에서 확인</span></div>" +
-          '<div class="card-actions">' + cta +
-            '<button class="btn btn-ghost" type="button" data-detail="' + h.num + '">자세히 보기</button>' +
+          '<div class="card-actions">' + cta + secondary +
           "</div>" +
         "</div>" +
       "</article>";
@@ -618,12 +624,31 @@
       var gTrack = sheet.querySelector(".gallery-track");
       if (gTrack) goToTrack(gTrack, opts.photo, { smooth: false });
     }
+    if (opts.cta) revealBooking(sheet);
     if (opts.updateHash !== false) {
       var target = "#hotel-" + num;
       if (location.hash !== target) pushHash(target);
     }
     var closeBtn = $(".sheet-close", sheet);
     if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  /* 카드의 '예약처 비교·선택' 버튼으로 열었을 때: 예약하기 섹션(파트너 버튼 목록)이
+     한눈에 보이도록 시트를 살짝 내리되, 상단 사진을 통째로 가리지 않게 사진 아랫부분은 남긴다. */
+  function revealBooking(sheet) {
+    var otaList = sheet.querySelector(".ota-list");
+    if (!otaList) return;
+    var maxScroll = sheet.scrollHeight - sheet.clientHeight;
+    if (maxScroll <= 0) return;
+    var sheetRect = sheet.getBoundingClientRect();
+    var listRect = otaList.getBoundingClientRect();
+    var listBottom = listRect.bottom - sheetRect.top + sheet.scrollTop;
+    var desired = listBottom - sheet.clientHeight + 16;
+    var media = sheet.querySelector(".sheet-media");
+    var mediaH = media ? media.getBoundingClientRect().height : 0;
+    var limit = mediaH > 64 ? mediaH - 32 : mediaH;
+    var top = Math.max(0, Math.min(desired, limit, maxScroll));
+    sheet.scrollTop = top;
   }
 
   function closeModal(opts) {
@@ -760,7 +785,8 @@
         if (t.classList.contains("media-slide") && t.parentNode) {
           startIdx = Array.prototype.indexOf.call(t.parentNode.children, t);
         }
-        openHotel(parseInt(t.getAttribute("data-detail"), 10), { photo: startIdx > 0 ? startIdx : 0 });
+        var fromCta = t.classList.contains("btn-primary") && !!t.closest(".card-actions");
+        openHotel(parseInt(t.getAttribute("data-detail"), 10), { photo: startIdx > 0 ? startIdx : 0, cta: fromCta });
         return;
       }
       if (t.hasAttribute("data-close")) { closeModal(); return; }
