@@ -567,7 +567,7 @@ window.STAYPICK_DATA = {
       city: "하쿠바",
       keyword: "하쿠바",
       hid: "81231179",
-      ids: { coupangtravel: "", tripcom: "134500419", hotelscombined: "352480", yeogi: "", nol: "" }, // #23 쿠팡트래블 미확인(빈값) · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h352480(구 '하쿠바 알프스 호텔' 리스팅명, 동일 주소·설명 '더 알프스 호텔 하쿠바') 검증(2026-12-28)
+      ids: { coupangtravel: "jRTocKkOOa", tripcom: "134500419", hotelscombined: "352480", yeogi: "", nol: "" }, // #23 쿠팡트래블 숙소 제휴 링크(트윈룸·상품 10000011601284) · 2026-12-29 파트너스 Open API 발급·상품페이지명 'THE ALPS HOTEL HAKUBA' 확인 · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h352480(구 '하쿠바 알프스 호텔' 리스팅명, 동일 주소·설명 '더 알프스 호텔 하쿠바') 검증(2026-12-28)
       img: "images/23_hakuba_alps.jpg",
       images: ["images/23_hakuba_alps.jpg"],
       desc: "스키장 직결(스키인·아웃), 눈밭 연중 온수 야외풀·어스백 사우나·갈색 천연온천을 갖춘 2026년 12월 리뉴얼 신상 숙소",
@@ -592,7 +592,7 @@ window.STAYPICK_DATA = {
       city: "통영",
       keyword: "통영",
       hid: "2624908",
-      ids: { coupangtravel: "", tripcom: "10560309", hotelscombined: "3325060", yeogi: "https://3ha.in/r/1200667", nol: "https://nolmate.com/n/Pwm0T1" }, // #24 쿠팡트래블 미확인(빈값) · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h3325060 검증(2026-12-28)
+      ids: { coupangtravel: "jRTocRRjdl", tripcom: "10560309", hotelscombined: "3325060", yeogi: "https://3ha.in/r/1200667", nol: "https://nolmate.com/n/Pwm0T1" }, // #24 쿠팡트래블 숙소 제휴 링크(슈페리어 랜덤배정 오션뷰·상품 10000002654045) · 2026-12-29 파트너스 Open API 발급·상품페이지명 '통영 스탠포드 호텔앤리조트' 확인 · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h3325060 검증(2026-12-28)
       img: "images/24_tongyeong_stanford.jpg",
       images: ["images/24_tongyeong_stanford.jpg"],
       desc: "한려수도 오션뷰 객실과 바다 보이는 해수 사우나를 갖춘 통영 도남관광단지 리조트형 호텔",
