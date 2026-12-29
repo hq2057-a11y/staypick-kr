@@ -35,7 +35,7 @@ window.STAYPICK_DATA = {
       city: "교토",
       keyword: "교토",
       hid: "11105749",
-      ids: { coupangtravel: "jMOi29a4Hs", tripcom: "52661643", hotelscombined: "7185973" }, // #01 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi29a4Hs", tripcom: "52661643", hotelscombined: "7185973", yeogi: "https://3ha.in/r/1200672", nol: "" }, // #01 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/01_kyoto.jpg",
       images: ["images/01_kyoto.jpg", "images/01_kyoto_2.jpg", "images/01_kyoto_3.jpg", "images/01_kyoto_4.jpg", "images/01_kyoto_5.jpg"],
       desc: "JR 교토역 도보 7분, 전관 다다미와 2층 구조 천연온천 대욕장·무료 야식 소바",
@@ -59,7 +59,7 @@ window.STAYPICK_DATA = {
       city: "삿포로",
       keyword: "삿포로",
       hid: "23540058",
-      ids: { coupangtravel: "jMOi3gu7DU", tripcom: "77274627", hotelscombined: "7580935" }, // #02 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3gu7DU", tripcom: "77274627", hotelscombined: "7580935", yeogi: "https://3ha.in/r/1200683", nol: "" }, // #02 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/02_sapporo.jpg",
       images: ["images/02_sapporo.jpg", "images/02_sapporo_2.jpg", "images/02_sapporo_3.jpg", "images/02_sapporo_4.jpg", "images/02_sapporo_5.jpg"],
       desc: "호스이스스키노역 4번 출구 도보 1분, 17층 하늘 노천탕과 깔끔한 모던 객실이 돋보이는 겨울 숙소",
@@ -83,7 +83,7 @@ window.STAYPICK_DATA = {
       city: "다낭",
       keyword: "다낭",
       hid: "7243073",
-      ids: { coupangtravel: "jMOi3nhaUK", tripcom: "34994003", hotelscombined: "4849391" }, // #03 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3nhaUK", tripcom: "34994003", hotelscombined: "4849391", yeogi: "https://3ha.in/r/1200701", nol: "" }, // #03 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/03_danang.jpg",
       images: ["images/03_danang.jpg", "images/03_danang_2.jpg", "images/03_danang_3.jpg", "images/03_danang_4.jpg"],
       desc: "미케비치 바로 앞 오션뷰 루프탑 인피니티풀, 여행객 후기 높은 휴양형 호텔",
@@ -107,7 +107,7 @@ window.STAYPICK_DATA = {
       city: "부산",
       keyword: "부산",
       hid: "16933389",
-      ids: { coupangtravel: "jMOi3u7lnM", tripcom: "67688375", hotelscombined: "1070194613" }, // #04 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3u7lnM", tripcom: "67688375", hotelscombined: "1070194613", yeogi: "https://3ha.in/r/1200655", nol: "https://nolmate.com/n/WYldjL" }, // #04 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/04_busan.jpg",
       images: ["images/04_busan.jpg", "images/04_busan_2.jpg", "images/04_busan_3.jpg", "images/04_busan_4.jpg"],
       desc: "해운대 백사장 바로 앞 5성급 호캉스, 바다와 맞닿은 듯한 사계절 인피니티풀",
@@ -131,7 +131,7 @@ window.STAYPICK_DATA = {
       city: "도쿄",
       keyword: "코덴마초",
       hid: "1273499",
-      ids: { coupangtravel: "jMOi3CHmea", tripcom: "5969165", hotelscombined: "2652467" }, // #05 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3CHmea", tripcom: "5969165", hotelscombined: "2652467", yeogi: "https://3ha.in/r/1200710", nol: "" }, // #05 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/05_tokyo_kodenmacho.jpg",
       images: ["images/05_tokyo_kodenmacho.jpg", "images/05_tokyo_kodenmacho_2.jpg", "images/05_tokyo_kodenmacho_3.jpg", "images/05_tokyo_kodenmacho_4.jpg"],
       desc: "니혼바시 인근, 대욕장·사우나와 무료 야식 소바·아이스크림으로 유명한 인기 숙소",
@@ -155,7 +155,7 @@ window.STAYPICK_DATA = {
       city: "오사카",
       keyword: "난바",
       hid: "1899389",
-      ids: { coupangtravel: "jMOi3KABqK", tripcom: "6666605", hotelscombined: "884338" }, // #06 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3KABqK", tripcom: "6666605", hotelscombined: "884338", yeogi: "https://3ha.in/r/1200717", nol: "" }, // #06 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/06_osaka_namba.jpg",
       images: ["images/06_osaka_namba.jpg", "images/06_osaka_namba_2.jpg", "images/06_osaka_namba_3.jpg", "images/06_osaka_namba_4.jpg"],
       desc: "도톤보리 도보권, 탁 트인 최상층 스카이스파에서 야경을 즐기는 난바 스테이",
@@ -179,7 +179,7 @@ window.STAYPICK_DATA = {
       city: "대전",
       keyword: "대전",
       hid: "583508",
-      ids: { coupangtravel: "jMOi3R6QU0", tripcom: "1005079", hotelscombined: "2077767" }, // #07 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3R6QU0", tripcom: "1005079", hotelscombined: "2077767", yeogi: "https://3ha.in/r/1200640", nol: "https://nolmate.com/n/3NH2qB" }, // #07 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/07_daejeon.jpg",
       images: ["images/07_daejeon.jpg", "images/07_daejeon_2.jpg", "images/07_daejeon_3.jpg", "images/07_daejeon_4.jpg"],
       desc: "갑천과 엑스포다리 전망이 시원한 깔끔한 시티뷰 객실, 주말 근교 호캉스 추천",
@@ -203,7 +203,7 @@ window.STAYPICK_DATA = {
       city: "오사카",
       keyword: "오사카",
       hid: "3118143",
-      ids: { coupangtravel: "jMOi3ZlKb6", tripcom: "10836901", hotelscombined: "3091600" }, // #08 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi3ZlKb6", tripcom: "10836901", hotelscombined: "3091600", yeogi: "", nol: "" }, // #08 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/08_osaka_hinode.jpg",
       images: ["images/08_osaka_hinode.jpg", "images/08_osaka_hinode_2.jpg", "images/08_osaka_hinode_3.jpg", "images/08_osaka_hinode_4.jpg"],
       desc: "노천 대욕장과 무료 야식 라멘·아이스크림 서비스, 신세카이·난바 접근성 우수",
@@ -227,7 +227,7 @@ window.STAYPICK_DATA = {
       city: "도쿄",
       keyword: "도쿄",
       hid: "2374770",
-      ids: { coupangtravel: "jMOi36veSW", tripcom: "9148139", hotelscombined: "887912" }, // #09 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi36veSW", tripcom: "9148139", hotelscombined: "887912", yeogi: "", nol: "" }, // #09 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/09_tokyo_roppongi.jpg",
       images: ["images/09_tokyo_roppongi.jpg", "images/09_tokyo_roppongi_2.jpg", "images/09_tokyo_roppongi_3.jpg", "images/09_tokyo_roppongi_4.jpg"],
       desc: "롯폰기 도심 스카이스파에서 즐기는 힐링 타임, 쇼핑·야경 동선이 좋은 호텔",
@@ -251,7 +251,7 @@ window.STAYPICK_DATA = {
       city: "후쿠오카",
       keyword: "온천",
       hid: "5901817",
-      ids: { coupangtravel: "jMOi4dSOgC", tripcom: "29772917", hotelscombined: "4690576" }, // #10 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4dSOgC", tripcom: "29772917", hotelscombined: "4690576", yeogi: "https://3ha.in/r/1200731", nol: "" }, // #10 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/10_fukuoka_gion.jpg",
       images: ["images/10_fukuoka_gion.jpg"],
       desc: "하카타역 도보권, 13층 루프탑 대욕장과 마치야 디자인이 돋보이는 후쿠오카 숙소",
@@ -275,7 +275,7 @@ window.STAYPICK_DATA = {
       city: "오키나와",
       keyword: "오키나와",
       hid: "4984815",
-      ids: { coupangtravel: "jMOi4kl3OS", tripcom: "19598723", hotelscombined: "3904060" }, // #11 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4kl3OS", tripcom: "19598723", hotelscombined: "3904060", yeogi: "", nol: "" }, // #11 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/11_okinawa.jpg",
       images: ["images/11_okinawa.jpg"],
       desc: "오키나와 온나의 세라가키 섬, 에메랄드빛 바다와 수영장·스파를 품은 휴양 리조트",
@@ -299,7 +299,7 @@ window.STAYPICK_DATA = {
       city: "제주",
       keyword: "제주",
       hid: "18875336",
-      ids: { coupangtravel: "jMOi4qWmfA", tripcom: "68385630", hotelscombined: "1070245330" }, // #12 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4qWmfA", tripcom: "68385630", hotelscombined: "1070245330", yeogi: "https://3ha.in/r/1200663", nol: "" }, // #12 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/12_jeju.jpg",
       images: ["images/12_jeju.jpg"],
       desc: "중문 해안 절벽 위, 인피니티풀과 사우나를 갖춘 제주 5성급 호텔",
@@ -323,7 +323,7 @@ window.STAYPICK_DATA = {
       city: "나트랑",
       keyword: "나트랑",
       hid: "805030",
-      ids: { coupangtravel: "jMOi4xpBNQ", tripcom: "2634703", hotelscombined: "2268682" }, // #13 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4xpBNQ", tripcom: "2634703", hotelscombined: "2268682", yeogi: "https://3ha.in/r/1200756", nol: "" }, // #13 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/13_nhatrang.jpg",
       images: ["images/13_nhatrang.jpg"],
       desc: "혼쩨 섬 전용 해변과 야외 수영장, 빈원더스 테마파크가 가까운 나트랑 5성급 리조트",
@@ -347,7 +347,7 @@ window.STAYPICK_DATA = {
       city: "푸꾸옥",
       keyword: "푸꾸옥",
       hid: "9612717",
-      ids: { coupangtravel: "jMOi4EKRkO", tripcom: "47773336", hotelscombined: "6020278" }, // #14 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4EKRkO", tripcom: "47773336", hotelscombined: "6020278", yeogi: "", nol: "" }, // #14 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/14_phuquoc.jpg",
       images: ["images/14_phuquoc.jpg"],
       desc: "푸꾸옥 해변 바로 앞, 파이럿 파이어 쇼와 노을이 함께하는 비치프런트 리조트",
@@ -371,7 +371,7 @@ window.STAYPICK_DATA = {
       city: "방콕",
       keyword: "방콕",
       hid: "286830",
-      ids: { coupangtravel: "jMOi4Nad3Y", tripcom: "701868", hotelscombined: "640618" }, // #15 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4Nad3Y", tripcom: "701868", hotelscombined: "640618", yeogi: "", nol: "" }, // #15 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/15_bangkok.jpg",
       images: ["images/15_bangkok.jpg"],
       desc: "터미널 21·아속역과 바로 연결되는 입지, 도심 야경이 보이는 야외 수영장을 갖춘 방콕 5성급",
@@ -395,7 +395,7 @@ window.STAYPICK_DATA = {
       city: "타이베이",
       keyword: "타이베이",
       hid: "908412",
-      ids: { coupangtravel: "jMOi4Ua2Ee", tripcom: "1829145", hotelscombined: "2302490" }, // #16 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi4Ua2Ee", tripcom: "1829145", hotelscombined: "2302490", yeogi: "https://3ha.in/r/1200780", nol: "" }, // #16 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/16_taipei.jpg",
       images: ["images/16_taipei.jpg"],
       desc: "시먼딩 한복판, 지하철역 도보권이라 쇼핑·먹거리 이동이 편한 타이베이 인기 호텔",
@@ -419,7 +419,7 @@ window.STAYPICK_DATA = {
       city: "마리나 베이",
       keyword: "싱가포르",
       hid: "185945",
-      ids: { coupangtravel: "", tripcom: "687592", hotelscombined: "334117" }, // #17 쿠팡트래블 미입점·API 미조회 → 준비중 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "", tripcom: "687592", hotelscombined: "334117", yeogi: "https://3ha.in/r/1200762", nol: "" }, // #17 쿠팡트래블 미입점·API 미조회 → 준비중 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/17_singapore.jpg",
       images: ["images/17_singapore.jpg"],
       desc: "스카이파크 인피니티풀과 마리나 베이 야경을 한눈에 담는 싱가포르 랜드마크 호텔",
@@ -443,7 +443,7 @@ window.STAYPICK_DATA = {
       city: "셩완",
       keyword: "홍콩",
       hid: "633676",
-      ids: { coupangtravel: "jMOi42cXXo", tripcom: "968753", hotelscombined: "742163" }, // #18 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi42cXXo", tripcom: "968753", hotelscombined: "742163", yeogi: "", nol: "" }, // #18 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/18_hongkong.jpg",
       images: ["images/18_hongkong.jpg"],
       desc: "셩완역·소호·센트럴 도보권, 고층에선 홍콩 시티뷰와 야경을 즐기는 가성비 호텔",
@@ -467,7 +467,7 @@ window.STAYPICK_DATA = {
       city: "투몬",
       keyword: "괌",
       hid: "870053",
-      ids: { coupangtravel: "", tripcom: "2593613", hotelscombined: "2320540" }, // #19 쿠팡트래블 미입점·API 미조회 → 준비중 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "", tripcom: "2593613", hotelscombined: "2320540", yeogi: "https://3ha.in/r/1200768", nol: "" }, // #19 쿠팡트래블 미입점·API 미조회 → 준비중 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/19_guam.jpg",
       images: ["images/19_guam.jpg"],
       desc: "투몬 비치 바로 앞, 오션뷰 객실과 리조트 수영장에서 괌 바다를 온종일 즐기는 5성급",
@@ -491,7 +491,7 @@ window.STAYPICK_DATA = {
       city: "유후인",
       keyword: "유후인",
       hid: "812147",
-      ids: { coupangtravel: "jMOi475n1o", tripcom: "5566575", hotelscombined: "415815" }, // #20 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi475n1o", tripcom: "5566575", hotelscombined: "415815", yeogi: "", nol: "" }, // #20 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/20_yufuin.jpg",
       images: ["images/20_yufuin.jpg"],
       desc: "유후인 중심 도보권, 프라이빗 노천탕과 가이세키 석식으로 꼽히는 전통 료칸",
@@ -515,7 +515,7 @@ window.STAYPICK_DATA = {
       city: "벳푸",
       keyword: "벳푸",
       hid: "63430505",
-      ids: { coupangtravel: "jMOi5e7PPM", tripcom: "76542612", hotelscombined: "1070329294" }, // #21 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi5e7PPM", tripcom: "76542612", hotelscombined: "1070329294", yeogi: "https://3ha.in/r/1200750", nol: "" }, // #21 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/21_beppu_amanek.jpg",
       images: ["images/21_beppu_amanek.jpg", "images/21_beppu_amanek_2.jpg", "images/21_beppu_amanek_3.jpg", "images/21_beppu_amanek_4.jpg", "images/21_beppu_amanek_5.jpg"],
       desc: "벳푸역 도보 3분, 14층 천연온천 대욕장과 옥상 인피니티풀을 갖춘 온천 리조트",
@@ -541,7 +541,7 @@ window.STAYPICK_DATA = {
       city: "하코네",
       keyword: "하코네",
       hid: "70830",
-      ids: { coupangtravel: "jMOi5njSKW", tripcom: "704279", hotelscombined: "372656" }, // #22 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
+      ids: { coupangtravel: "jMOi5njSKW", tripcom: "704279", hotelscombined: "372656", yeogi: "", nol: "" }, // #22 쿠팡트래블 숙소 제휴 링크 · 트립닷컴 hotelId 검증(2026-12-27)
       img: "images/22_hakone_yumoto.jpg",
       images: ["images/22_hakone_yumoto.jpg", "images/22_hakone_yumoto_2.jpg", "images/22_hakone_yumoto_3.jpg", "images/22_hakone_yumoto_4.jpg", "images/22_hakone_yumoto_5.jpg"],
       desc: "하코네유모토역 도보 3분, 숲속 바위 노천탕과 히노키 노천탕을 품은 온천 호텔",
@@ -567,7 +567,7 @@ window.STAYPICK_DATA = {
       city: "하쿠바",
       keyword: "하쿠바",
       hid: "81231179",
-      ids: { coupangtravel: "", tripcom: "134500419", hotelscombined: "352480" }, // #23 쿠팡트래블 미확인(빈값) · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h352480(구 '하쿠바 알프스 호텔' 리스팅명, 동일 주소·설명 '더 알프스 호텔 하쿠바') 검증(2026-12-28)
+      ids: { coupangtravel: "", tripcom: "134500419", hotelscombined: "352480", yeogi: "", nol: "" }, // #23 쿠팡트래블 미확인(빈값) · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h352480(구 '하쿠바 알프스 호텔' 리스팅명, 동일 주소·설명 '더 알프스 호텔 하쿠바') 검증(2026-12-28)
       img: "images/23_hakuba_alps.jpg",
       images: ["images/23_hakuba_alps.jpg"],
       desc: "스키장 직결(스키인·아웃), 눈밭 연중 온수 야외풀·어스백 사우나·갈색 천연온천을 갖춘 2026년 12월 리뉴얼 신상 숙소",
@@ -592,7 +592,7 @@ window.STAYPICK_DATA = {
       city: "통영",
       keyword: "통영",
       hid: "2624908",
-      ids: { coupangtravel: "", tripcom: "10560309", hotelscombined: "3325060" }, // #24 쿠팡트래블 미확인(빈값) · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h3325060 검증(2026-12-28)
+      ids: { coupangtravel: "", tripcom: "10560309", hotelscombined: "3325060", yeogi: "https://3ha.in/r/1200667", nol: "https://nolmate.com/n/Pwm0T1" }, // #24 쿠팡트래블 미확인(빈값) · 트립닷컴 hotelId 검증(2026-12-28) · 호텔스컴바인 h3325060 검증(2026-12-28)
       img: "images/24_tongyeong_stanford.jpg",
       images: ["images/24_tongyeong_stanford.jpg"],
       desc: "한려수도 오션뷰 객실과 바다 보이는 해수 사우나를 갖춘 통영 도남관광단지 리조트형 호텔",

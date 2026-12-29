@@ -11,7 +11,7 @@ window.STAYPICK_CONFIG = {
   siteNameKo: "스테이픽",
   tagline: "한국인 인기 숙소 · 할인코드 · 투어·여행 꿀템 통합 허브",
   heroTitle: "한국인이 자주 찾는 숙소를 한곳에",
-  heroSub: "위치·후기·가성비를 따져 고른 숙소 22곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.",
+  heroSub: "위치·후기·가성비를 따져 고른 숙소 24곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.",
 
   /* 2) 제휴 고지 (모든 탭 상단·푸터·숙소 상세에 표시) */
   disclaimer: "*안내되는 링크는 제휴 링크로, 예약·구매 시 일정액의 수수료를 제공받습니다.",
@@ -128,6 +128,32 @@ window.STAYPICK_CONFIG = {
       affiliateUrl: "https://www.klook.com/ko/?aid=32838", // 공통 제휴 랜딩 URL [확인]
       hotelUrlTemplate: "", // 클룩·마이리얼트립 숙소 예약 버튼은 추가하지 않기로 확정(나석준님 2026-12-26) → 비워 둠
       guide: "[클룩] 공식 할인코드 6종 — BUSLAUNCH5: 일본 버스 티켓 5% 할인 (~2027-01-31) / TAKAYAMA2800: JR 다카야마·호쿠리쿠 패스 + 후쿠이 패스 3,000엔 할인 (~2027-03-31) / JRBUSAN26: 하우스텐보스 티켓 + JR 큐슈 왕복 5% 할인 (~2027-03-31) / HQHOTEL24: 헝친 지정 호텔 최대 24달러 할인 (~2027-02-14) / HQATT24: 헝친 지정 어트랙션 최대 24달러 할인 (~2027-02-14) / HOTELONAPP: (앱 전용) 앱 첫 숙소 예약 5% 할인 (상시, ~2200-12-31). 대상 상품·세부 조건은 클룩 프로모션·쿠폰코드 페이지에서 확인하세요. 쿠폰코드는 예약 상세정보 입력 단계의 '쿠폰'란에서 입력할 수 있어요. 프로모션·쿠폰코드 페이지: https://www.klook.com/ko/deals/"
+    },
+    yeogi: {
+      name: "여기어때",
+      enabled: true, // 2026-12-29 반영: 세시간전(3hoursahead) 여기어때 제휴링크 15/24곳 발급(숙소명·주소 일치 확인) → 숙소 상세의 여기어때 버튼 활성화.
+      cid: "",
+      id: "",
+      code: "", // 공식 할인코드 없음
+      promoUrl: "",
+      affiliateUrl: "",
+      // 숙소별 단축 제휴링크(https://3ha.in/r/…)를 data.js hotels[].ids.yeogi 에 그대로 입력합니다. {hotelId}에 그 값이 들어갑니다.
+      // 링크가 없는 숙소는 hideWhenEmpty:true 로 버튼을 숨깁니다('준비중' 표시 없음 — 도시 검색 fallback 없음).
+      hotelUrlTemplate: "{hotelId}",
+      hideWhenEmpty: true,
+      guide: "[여기어때] 숙소별 제휴 링크로 연결되는 숙소만 버튼이 표시됩니다."
+    },
+    nol: {
+      name: "NOL mate",
+      enabled: true, // 2026-12-29 반영: NOL mate 국내 숙소 링크 3곳(#4 그랜드 조선 부산 WYldjL · #7 롯데시티호텔 대전 3NH2qB · #24 스탠포드 호텔 앤 리조트 통영 Pwm0T1)만 연결(사용자 캡처 확인). 나머지 숙소는 ids.nol 빈값 + hideWhenEmpty:true → 버튼 숨김('준비중' 미노출).
+      cid: "",
+      id: "",
+      code: "",
+      promoUrl: "",
+      affiliateUrl: "",
+      hotelUrlTemplate: "{hotelId}",
+      hideWhenEmpty: true,
+      guide: "[NOL mate] 숙소별 제휴 링크로 연결되는 숙소만 버튼이 표시됩니다."
     }
   },
 

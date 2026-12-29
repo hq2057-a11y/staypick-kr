@@ -12,7 +12,7 @@
   var THEMES = DATA.themes || [];
 
   var TABS = ["hotels", "deals", "tours", "gear"];
-  var OTA_KEYS = ["agoda", "tripcom", "hotelscombined", "coupangtravel"];
+  var OTA_KEYS = ["agoda", "tripcom", "hotelscombined", "coupangtravel", "yeogi", "nol"];
   var COUNTRY_ORDER = ["일본", "한국", "베트남", "태국", "대만", "싱가포르", "홍콩", "괌"];
   var KIND_CLASS = { "교통패스": "kind-pass", "eSIM": "kind-esim", "투어·입장권": "kind-tour" };
 
@@ -535,6 +535,7 @@
         return '<div class="ota-row"><div class="ota-name">' + esc(nm) + "</div>" +
           '<a class="btn btn-primary btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener sponsored">날짜별 요금·빈 방 확인 ↗</a></div>';
       }
+      if (p.hideWhenEmpty) return ""; // 여기어때·NOL: 링크가 있는 숙소에만 버튼 표시(없으면 숨김 — '준비중' 미노출)
       var why = (p.enabled && p.hotelUrlTemplate) ? "이 숙소의 제휴 링크 준비중" : (p.enabled ? "제휴 호텔 링크 등록 시 자동 연결" : "제휴 ID 등록 시 자동 연결");
       return '<div class="ota-row"><div class="ota-name">' + esc(nm) + '<span class="ota-note">' + esc(why) + '</span></div><span class="btn btn-sm is-disabled" aria-disabled="true">준비중</span></div>';
     }).join("");
