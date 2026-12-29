@@ -3,7 +3,8 @@
    ------------------------------------------------------------
    · 사이트 이름, 6개 제휴사 ID·링크, SNS 링크를 여기서 한 번에 관리합니다.
    · 이 파일만 고치면 index.html / data.js / app.js 는 손대지 않아도 됩니다.
-   · 빈 값("")은 '준비중'으로 표시되고, 값을 채우면 해당 버튼이 자동으로 켜집니다.
+   · 빈 값("")은 버튼이 숨겨지고, 값을 채우면 해당 버튼이 자동으로 켜집니다.
+   · 2026-12-29 나석준님 지시: "없는건 앞으로 숨겨 놓고 있는것만 노출" → 모든 호텔 제휴사에 hideWhenEmpty: true(링크 없는 제휴 버튼은 '준비중' 없이 숨김).
    ============================================================ */
 window.STAYPICK_CONFIG = {
   /* 1) 브랜드 — 이름은 이 두 줄만 바꾸면 사이트 전체(헤더·제목·푸터)에 반영됩니다. */
@@ -56,6 +57,7 @@ window.STAYPICK_CONFIG = {
       promoUrl: "https://www.agoda.com/ko-kr/deals",
       affiliateUrl: "",
       hotelUrlTemplate: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid={cid}&hl=ko-kr&hid={hid}",
+      hideWhenEmpty: true, // 2026-12-29: 링크 없는 숙소는 버튼 숨김('준비중' 미노출)
       guide: "[공식 할인 쿠폰 & 특가 페이지] https://www.agoda.com/ko-kr/deals — 공식 페이지에서 진행 중인 쿠폰을 확인한 뒤, 결제 화면에서 할인코드를 직접 입력해 적용하세요."
     },
     tripcom: {
@@ -69,6 +71,7 @@ window.STAYPICK_CONFIG = {
       // 호텔 상세 URL 템플릿 [확인]. {hotelId}에는 data.js hotels[].ids.tripcom 값이 들어갑니다(없으면 app.js가 링크를 만들지 않고 '준비중' 표시 — 도시 검색 fallback 넣지 않음).
       // trip_sub1=staypick은 파일의 선택 입력 예시값 [확인]. trip_sub3=D22672960은 링크 생성기가 부여한 샘플 Ad ID로, 생성기 없이 고정 재사용 가능 여부는 [미확인].
       hotelUrlTemplate: "https://kr.trip.com/hotels/detail/?hotelId={hotelId}&Allianceid={id}&SID={cid}&trip_sub1=staypick&trip_sub3=D22672960",
+      hideWhenEmpty: true, // 2026-12-29: 링크 없는 숙소는 버튼 숨김('준비중' 미노출)
       guide: "[트립닷컴] 프로모션 & 이벤트 페이지: https://kr.trip.com/sale/deals/?locale=ko-KR — 공식 페이지에서 최신 할인코드를 확인하세요. 할인코드는 예약·결제 단계에서 직접 입력하며, 앱 전용·선착순 조건이 붙을 수 있어요."
     },
     hotelscombined: {
@@ -82,19 +85,21 @@ window.STAYPICK_CONFIG = {
       // 숙소별 딥링크 템플릿 [확인 — 2026-12-28 쭈니(@jjuni893) 비서 공식 안내 + 22곳 실측]. {hotelId}에는 data.js hotels[].ids.hotelscombined 값이 들어갑니다(없으면 app.js가 링크를 만들지 않고 '준비중' 표시 — 도시 검색 fallback 없음).
       // /in?a=kan_252820_563456&lc=ko&url=%2Fhotels-dateless%2Fh{ID} 요청이 hotelscombined.co.kr/Hotel/... 숙소 페이지로 301 리다이렉트되는 것을 22곳 모두 확인.
       hotelUrlTemplate: "https://www.hotelscombined.co.kr/in?a={id}&lc=ko&url=%2Fhotels-dateless%2Fh{hotelId}",
+      hideWhenEmpty: true, // 2026-12-29: 링크 없는 숙소는 버튼 숨김('준비중' 미노출)
       guide: "[호텔스컴바인] 공식 사이트: https://www.hotelscombined.co.kr/ — 여러 여행 사이트의 숙소 가격을 한 번에 비교할 수 있어요. 별도 할인코드는 공식 페이지에서 확인하세요."
     },
     coupangtravel: {
       name: "쿠팡트래블",
-      enabled: true, // 2026-12-26 반영: 공통 랜딩 + 숙소별 제휴 링크 20/22 적용(건너뛴 #17·#19는 data.js ids.coupangtravel 빈값 → '준비중').
+      enabled: true, // 2026-12-26 반영: 공통 랜딩 + 숙소별 제휴 링크 20/22 적용(건너뛴 #17·#19는 data.js ids.coupangtravel 빈값 → 버튼 숨김).
       cid: "AF7333803", // 쿠팡 파트너스 트래킹 코드(lptag) [확인]
       id: "",
       code: "", // 공식 할인코드 없음 [미확인] — 쿠팡 파트너스 Open API에 할인코드 조회 엔드포인트 없음. 확인되지 않은 코드는 넣지 않습니다.
       promoUrl: "https://trip.coupang.com/",
       affiliateUrl: "https://link.coupang.com/a/jMNVG2uidM", // 쿠팡트래블 공통 랜딩(제휴 단축 링크, 302 검증·lptag=AF7333803) [확인]
       // 숙소별 제휴 단축 링크의 코드는 data.js hotels[].ids.coupangtravel 에 입력. {hotelId}에 치환됩니다.
-      // 값이 비어 있는 숙소는 '준비중'으로 표시(도시 검색 fallback 없음).
+      // 값이 비어 있는 숙소(현재 #17·#19)는 hideWhenEmpty:true 로 버튼을 숨깁니다('준비중' 미노출 — 도시 검색 fallback 없음).
       hotelUrlTemplate: "https://link.coupang.com/a/{hotelId}",
+      hideWhenEmpty: true, // 2026-12-29: 링크 없는 숙소는 버튼 숨김('준비중' 미노출)
       guide: "[쿠팡트래블] 공식 사이트: https://trip.coupang.com/ — 숙박·티켓·패스 상품과 진행 중인 기획전·혜택은 공식 페이지에서 확인하세요."
     },
     myrealtrip: {
