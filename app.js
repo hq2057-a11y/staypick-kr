@@ -600,7 +600,7 @@
         '<div class="ota-list">' + ota + "</div>" +
         '<div class="sheet-actions">' +
           (h.reel ? '<a class="btn btn-ghost" href="' + esc(h.reel) + '" target="_blank" rel="noopener">릴스 다시 보기 ↗</a>' : "") +
-          '<button class="btn btn-ghost" type="button" data-copy-link="' + h.num + '">숙소 링크 복사</button>' +
+          '<button class="btn btn-ghost" type="button" data-copy-link="' + h.num + '">친구에게 공유</button>' +
         "</div>" +
         '<p class="sheet-note">' + esc(CFG.dataCheckedLabel || "") + " 기준 · " + esc(CFG.priceNote || "") + " 가격·평점 숫자는 표시하지 않아요.</p>" +
         '<p class="sheet-disclaimer">' + esc(CFG.disclaimer || "") + "</p>" +
@@ -827,8 +827,12 @@
       }
       if (t.hasAttribute("data-copy-link")) {
         var num = parseInt(t.getAttribute("data-copy-link"), 10);
+        var shareHotel = findHotel(num);
         var base = location.href.split("#")[0];
-        copyText(base + "#hotel-" + num, "숙소 링크를 복사했어요");
+        var shareMsg = "이 숙소 어때요? ✨\n" +
+          (shareHotel ? shareHotel.name + " (" + shareHotel.country + " · " + shareHotel.city + ")\n" : "") +
+          base + "#hotel-" + num;
+        copyText(shareMsg, "공유 링크를 복사했어요! 친구에게 붙여넣기 하세요");
         return;
       }
     });
