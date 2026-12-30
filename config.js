@@ -167,7 +167,7 @@ window.STAYPICK_CONFIG = {
      · enabled를 true로 바꾸고 링크를 채우면 '쿠팡에서 보기' 버튼이 켜집니다. */
   coupangPartners: {
     name: "쿠팡 파트너스",
-    enabled: true, // 2026-12-26 반영: 여행 준비물 8종 제휴 링크(link.coupang.com, 302 검증·lptag=AF7333803) 연결
-    note: "쿠팡 파트너스 제휴 링크로 여행 준비물 8종을 연결했어요."
+    enabled: true, // 2026-12-31 개편: 여행 준비물 20종 제휴 링크(기존 8종 + 신규 12종, link.coupang.com, 302 검증·lptag=AF7333803) 연결
+    note: "쿠팡 파트너스 제휴 링크로 여행 준비물 20종을 연결했어요."
   }
 };

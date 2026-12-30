@@ -15,6 +15,10 @@
   var OTA_KEYS = ["agoda", "tripcom", "hotelscombined", "coupangtravel", "yeogi", "nol"];
   var COUNTRY_ORDER = ["일본", "한국", "베트남", "태국", "대만", "싱가포르", "홍콩", "괌"];
   var KIND_CLASS = { "교통패스": "kind-pass", "eSIM": "kind-esim", "투어·입장권": "kind-tour" };
+  var TOUR_REGION_ORDER = ["일본", "동남아", "중화권", "한국", "괌"];
+  var TOUR_KIND_ORDER = ["투어·입장권", "교통패스", "eSIM"];
+  var GEAR_CAT_ORDER = ["기내·수납", "충전·전자", "숙소·온천", "겨울·필수"];
+  var GEAR_CAT_CLASS = { "기내·수납": "cat-cabin", "충전·전자": "cat-power", "숙소·온천": "cat-stay", "겨울·필수": "cat-winter" };
 
   var state = {
     tab: "hotels",
@@ -23,6 +27,8 @@
     theme: "all",
     sort: "latest",
     tourRegion: "전체",
+    tourKind: "전체",
+    gearCat: "전체",
     hotel: null
   };
   var lastFocus = null;
@@ -478,18 +484,32 @@
       "</article>";
   }
   function renderTours() {
-    var chips = $("#tourChips"), grid = $("#tourGrid"), empty = $("#tourEmpty");
+    var rEl = $("#tourRegionChips"), kEl = $("#tourKindChips"), grid = $("#tourGrid"), empty = $("#tourEmpty");
     if (!grid) return;
-    var regions = ["전체"];
-    (DATA.tours || []).forEach(function (t) { if (regions.indexOf(t.region) < 0) regions.push(t.region); });
-    if (regions.indexOf(state.tourRegion) < 0) state.tourRegion = "전체";
-    if (chips) {
-      chips.innerHTML = regions.map(function (r) {
-        var n = r === "전체" ? DATA.tours.length : DATA.tours.filter(function (t) { return t.region === r; }).length;
-        return '<button type="button" class="chip' + (state.tourRegion === r ? " active" : "") + '" data-tour-region="' + esc(r) + '" aria-pressed="' + (state.tourRegion === r) + '">' + esc(r) + ' <span class="cnt">' + n + "</span></button>";
-      }).join("");
+    var tours = DATA.tours || [];
+    var regions = orderGroup(tours.map(function (t) { return t.region; }), TOUR_REGION_ORDER);
+    var kinds = orderGroup(tours.map(function (t) { return t.kind; }), TOUR_KIND_ORDER);
+    if (state.tourRegion !== "전체" && regions.indexOf(state.tourRegion) < 0) state.tourRegion = "전체";
+    if (state.tourKind !== "전체" && kinds.indexOf(state.tourKind) < 0) state.tourKind = "전체";
+    function matchRegion(t) { return state.tourRegion === "전체" || t.region === state.tourRegion; }
+    function matchKind(t) { return state.tourKind === "전체" || t.kind === state.tourKind; }
+    if (rEl) {
+      var rh = ['<button type="button" class="chip' + (state.tourRegion === "전체" ? " active" : "") + '" data-tour-region="전체" aria-pressed="' + (state.tourRegion === "전체") + '">전체 <span class="cnt">' + tours.filter(matchKind).length + "</span></button>"];
+      regions.forEach(function (r) {
+        var n = tours.filter(function (t) { return t.region === r && matchKind(t); }).length;
+        rh.push('<button type="button" class="chip' + (state.tourRegion === r ? " active" : "") + '" data-tour-region="' + esc(r) + '" aria-pressed="' + (state.tourRegion === r) + '">' + esc(r) + ' <span class="cnt">' + n + "</span></button>");
+      });
+      rEl.innerHTML = rh.join("");
     }
-    var list = DATA.tours.filter(function (t) { return state.tourRegion === "전체" || t.region === state.tourRegion; });
+    if (kEl) {
+      var kh = ['<button type="button" class="chip' + (state.tourKind === "전체" ? " active" : "") + '" data-tour-kind="전체" aria-pressed="' + (state.tourKind === "전체") + '">전체 <span class="cnt">' + tours.filter(matchRegion).length + "</span></button>"];
+      kinds.forEach(function (k) {
+        var n = tours.filter(function (t) { return t.kind === k && matchRegion(t); }).length;
+        kh.push('<button type="button" class="chip' + (state.tourKind === k ? " active" : "") + '" data-tour-kind="' + esc(k) + '" aria-pressed="' + (state.tourKind === k) + '">' + esc(k) + ' <span class="cnt">' + n + "</span></button>");
+      });
+      kEl.innerHTML = kh.join("");
+    }
+    var list = tours.filter(function (t) { return matchRegion(t) && matchKind(t); });
     grid.innerHTML = list.map(tourCard).join("");
     if (empty) empty.hidden = list.length !== 0;
     var pl = $("#tourPartnerLinks");
@@ -507,23 +527,52 @@
   }
 
   /* ---------- render: gear ---------- */
+  function orderGroup(values, order) {
+    var uniq = [];
+    values.forEach(function (v) { if (v && uniq.indexOf(v) < 0) uniq.push(v); });
+    var out = [];
+    order.forEach(function (v) { if (uniq.indexOf(v) >= 0) out.push(v); });
+    uniq.forEach(function (v) { if (out.indexOf(v) < 0) out.push(v); });
+    return out;
+  }
   function gearCard(g) {
     var cp = CFG.coupangPartners || {};
     var link = (cp.enabled && g.link) ? g.link : "";
     var cta = link
       ? '<a class="btn btn-primary btn-sm" href="' + esc(link) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>'
       : '<span class="btn btn-sm is-disabled" aria-disabled="true">쿠팡에서 보기<small>준비중</small></span>';
+    var cat = g.cat || "";
+    var catCls = GEAR_CAT_CLASS[cat] || "";
     return '' +
-      '<article class="gear-card" data-gear="' + esc(g.id) + '">' +
+      '<article class="gear-card" data-gear="' + esc(g.id) + '" data-cat="' + esc(cat) + '">' +
         '<span class="gear-ico" aria-hidden="true">' + esc(g.icon) + "</span>" +
-        '<div class="gear-text"><h3 class="gear-name">' + esc(g.name) + '</h3><p class="gear-blurb">' + esc(g.blurb) + "</p></div>" +
+        '<div class="gear-text">' +
+          '<div class="gear-head"><h3 class="gear-name">' + esc(g.name) + "</h3>" +
+            (cat ? '<span class="gear-tag ' + catCls + '">' + esc(cat) + "</span>" : "") +
+          "</div>" +
+          '<p class="gear-blurb">' + esc(g.blurb) + "</p></div>" +
         '<div class="gear-cta">' + cta + "</div>" +
       "</article>";
   }
   function renderGear() {
     var grid = $("#gearGrid");
     if (!grid) return;
-    grid.innerHTML = (DATA.gear || []).map(gearCard).join("");
+    var gears = DATA.gear || [];
+    var cats = orderGroup(gears.map(function (g) { return g.cat; }), GEAR_CAT_ORDER);
+    if (state.gearCat !== "전체" && cats.indexOf(state.gearCat) < 0) state.gearCat = "전체";
+    var chips = $("#gearChips");
+    if (chips) {
+      var ch = ['<button type="button" class="chip' + (state.gearCat === "전체" ? " active" : "") + '" data-gear-cat="전체" aria-pressed="' + (state.gearCat === "전체") + '">전체 <span class="cnt">' + gears.length + "</span></button>"];
+      cats.forEach(function (c) {
+        var n = gears.filter(function (g) { return g.cat === c; }).length;
+        ch.push('<button type="button" class="chip' + (state.gearCat === c ? " active" : "") + '" data-gear-cat="' + esc(c) + '" aria-pressed="' + (state.gearCat === c) + '">' + esc(c) + ' <span class="cnt">' + n + "</span></button>");
+      });
+      chips.innerHTML = ch.join("");
+    }
+    var list = gears.filter(function (g) { return state.gearCat === "전체" || g.cat === state.gearCat; });
+    grid.innerHTML = list.map(gearCard).join("");
+    var empty = $("#gearEmpty");
+    if (empty) empty.hidden = list.length !== 0;
     var note = $("#gearNote");
     if (note && CFG.coupangPartners && CFG.coupangPartners.note) {
       note.textContent = CFG.coupangPartners.note + " 가격·평점은 표시하지 않으며, 실제 정보는 연결된 쿠팡 페이지에서 확인하세요.";
@@ -775,7 +824,7 @@
         e.stopPropagation();
         return;
       }
-      var t = e.target && e.target.closest ? e.target.closest("[data-detail],[data-close],[data-copy-code],[data-copy-guide],[data-copy-link],[data-country],[data-theme],[data-tour-region],[data-tab],[data-top],[data-goto],[data-carousel-prev],[data-carousel-next],[data-gallery-prev],[data-gallery-next]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("[data-detail],[data-close],[data-copy-code],[data-copy-guide],[data-copy-link],[data-country],[data-theme],[data-tour-region],[data-tour-kind],[data-gear-cat],[data-tab],[data-top],[data-goto],[data-carousel-prev],[data-carousel-next],[data-gallery-prev],[data-gallery-next]") : null;
       if (!t) return;
 
       if (t.hasAttribute("data-goto")) {
@@ -828,6 +877,16 @@
       if (t.hasAttribute("data-tour-region")) {
         state.tourRegion = t.getAttribute("data-tour-region");
         renderTours();
+        return;
+      }
+      if (t.hasAttribute("data-tour-kind")) {
+        state.tourKind = t.getAttribute("data-tour-kind");
+        renderTours();
+        return;
+      }
+      if (t.hasAttribute("data-gear-cat")) {
+        state.gearCat = t.getAttribute("data-gear-cat");
+        renderGear();
         return;
       }
       if (t.hasAttribute("data-copy-code")) {

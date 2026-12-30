@@ -6,7 +6,7 @@
                     2장 이상이면 카드 캐러셀·상세 썸네일 갤러리로 표시됩니다.
    · deals  : 할인코드·이벤트 6개 제휴사 (링크·코드는 config.js)
    · tours  : 투어·교통패스·eSIM 자리 (마이리얼트립·클룩 연동 구조)
-   · gear   : 여행 준비물 8종 (쿠팡 파트너스 제휴 링크 연결)
+   · gear   : 여행 준비물 20종 · 4개 분류(기내·수납 / 충전·전자 / 숙소·온천 / 겨울·필수) (쿠팡 파트너스 제휴 링크 연결)
    ------------------------------------------------------------
    [데이터 원칙]
    · 확인되지 않은 가격·평점·후기 수·할인코드는 쓰지 않습니다.
@@ -914,34 +914,53 @@ window.STAYPICK_DATA = {
      · myrealtrip: 개별 상품 단축 링크 발급 전까지 투어·티켓 카테고리 공통 단축 링크(https://myrealt.rip/1LTAld1) [확인]로 1차 연결.
        수동 utm 파라미터는 집계되지 않아 myrealt.rip 단축 링크만 사용합니다. */
   tours: [
-    { id: "tokyo-subway", region: "일본", area: "도쿄", kind: "교통패스", title: "도쿄 지하철 패스", blurb: "도쿄 메트로·도에이 지하철을 자유롭게 오갈 때 쓰는 교통 패스 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/activity/1552-subway-ticket-tokyo/?aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "japan-esim", region: "일본", area: "일본 전역", kind: "eSIM", title: "일본 데이터 eSIM", blurb: "도착하자마자 쓸 수 있는 일본 데이터 eSIM 자리예요. 공항 유심 교환 없이 바로 개통해요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=일본 eSIM&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "osaka-pass", region: "일본", area: "오사카", kind: "교통패스", title: "오사카 시내 교통·관광 패스", blurb: "오사카 지하철과 주요 관광지 입장을 묶어 쓰는 패스 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/activity/82312-amazing-pass-osaka/?aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "kyoto-nara-bus", region: "일본", area: "교토·나라", kind: "투어·입장권", title: "교토·나라 버스 투어", blurb: "하루에 교토와 나라 명소를 도는 버스 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=교토 나라 버스&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "fukuoka-pass", region: "일본", area: "후쿠오카", kind: "교통패스", title: "후쿠오카 시내 교통 패스", blurb: "후쿠오카 시내 지하철·버스를 묶어 쓰는 교통 패스 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/activity/94833-fukuoka-tourist-city-pass/?aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "okinawa-island", region: "일본", area: "오키나와", kind: "투어·입장권", title: "오키나와 아일랜드 투어", blurb: "오키나와 바다를 하루 둘러보는 섬 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=오키나와 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "hokkaido-winter", region: "일본", area: "삿포로·홋카이도", kind: "투어·입장권", title: "홋카이도 겨울 투어", blurb: "삿포로·홋카이도 겨울 명소를 도는 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=홋카이도 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "hakone-freepass", region: "일본", area: "하코네", kind: "교통패스", title: "하코네 프리패스", blurb: "신주쿠 왕복과 하코네 등산철도·케이블카 등을 묶은 교통 패스 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=하코네 프리패스&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "danang-bana", region: "동남아", area: "다낭·호이안", kind: "투어·입장권", title: "바나힐·골든브리지 투어", blurb: "다낭 여행의 대표 코스, 바나힐과 골든브리지 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=다낭 바나힐&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "nhatrang-hopper", region: "동남아", area: "나트랑·푸꾸옥", kind: "투어·입장권", title: "아일랜드 호핑 투어", blurb: "섬을 돌며 스노클링·해변을 즐기는 호핑 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=나트랑 호핑투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "bangkok-tour", region: "동남아", area: "방콕", kind: "투어·입장권", title: "방콕 근교·수상시장 투어", blurb: "방콕 근교와 수상시장을 도는 반일·일일 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=방콕 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "greater-china-esim", region: "중화권", area: "타이베이·홍콩·싱가포르", kind: "eSIM", title: "중화권 데이터 eSIM", blurb: "타이베이·홍콩·싱가포르 여행에 쓰는 데이터 eSIM 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=중국 eSIM&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "singapore-attraction", region: "중화권", area: "싱가포르", kind: "투어·입장권", title: "싱가포르 인기 명소 입장권", blurb: "싱가포르의 인기 명소 입장권을 모아 둔 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=싱가포르 입장권&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
-    { id: "korea-citypass", region: "한국", area: "부산·제주·대전", kind: "투어·입장권", title: "국내 시티투어·입장권", blurb: "부산·제주·대전 여행에 붙이는 시티투어와 입장권 자리예요.", partners: ["myrealtrip", "klook"], links: { myrealtrip: "https://myrealt.rip/1LTAld1", klook: "https://www.klook.com/ko/search/result/?query=서울 패스&aid=32838" } },
-    { id: "guam-island", region: "괌", area: "투몬", kind: "투어·입장권", title: "괌 아일랜드 투어", blurb: "괌 바다와 명소를 하루에 도는 아일랜드 투어 자리예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=괌 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } }
+    { id: "tokyo-subway", region: "일본", area: "도쿄", kind: "교통패스", title: "도쿄 지하철 패스", blurb: "도쿄 메트로·도에이 지하철을 자유롭게 오갈 때 쓰는 교통 패스예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/activity/1552-subway-ticket-tokyo/?aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "japan-esim", region: "일본", area: "일본 전역", kind: "eSIM", title: "일본 데이터 eSIM", blurb: "도착하자마자 바로 쓸 수 있는 일본 데이터 eSIM. 공항에서 유심을 바꿀 필요 없어요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=일본 eSIM&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "osaka-pass", region: "일본", area: "오사카", kind: "교통패스", title: "오사카 시내 교통·관광 패스", blurb: "오사카 지하철과 주요 관광지 입장을 하나로 묶어 쓰는 패스예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/activity/82312-amazing-pass-osaka/?aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "kyoto-nara-bus", region: "일본", area: "교토·나라", kind: "투어·입장권", title: "교토·나라 버스 투어", blurb: "하루에 교토와 나라의 명소를 도는 버스 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=교토 나라 버스&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "fukuoka-pass", region: "일본", area: "후쿠오카", kind: "교통패스", title: "후쿠오카 시내 교통 패스", blurb: "후쿠오카 시내 지하철·버스를 묶어 쓸 수 있는 교통 패스예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/activity/94833-fukuoka-tourist-city-pass/?aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "okinawa-island", region: "일본", area: "오키나와", kind: "투어·입장권", title: "오키나와 아일랜드 투어", blurb: "오키나와 바다를 하루 동안 둘러보는 섬 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=오키나와 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "hokkaido-winter", region: "일본", area: "삿포로·홋카이도", kind: "투어·입장권", title: "홋카이도 겨울 투어", blurb: "삿포로·홋카이도 겨울 명소를 도는 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=홋카이도 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "hakone-freepass", region: "일본", area: "하코네", kind: "교통패스", title: "하코네 프리패스", blurb: "신주쿠 왕복과 하코네 등산철도·케이블카 등을 묶은 교통 패스예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=하코네 프리패스&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "danang-bana", region: "동남아", area: "다낭·호이안", kind: "투어·입장권", title: "바나힐·골든브리지 투어", blurb: "다낭 여행의 대표 코스, 바나힐과 골든브리지 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=다낭 바나힐&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "nhatrang-hopper", region: "동남아", area: "나트랑·푸꾸옥", kind: "투어·입장권", title: "아일랜드 호핑 투어", blurb: "섬을 돌며 스노클링과 해변을 즐기는 호핑 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=나트랑 호핑투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "bangkok-tour", region: "동남아", area: "방콕", kind: "투어·입장권", title: "방콕 근교·수상시장 투어", blurb: "방콕 근교와 수상시장을 도는 반일·일일 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=방콕 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "greater-china-esim", region: "중화권", area: "타이베이·홍콩·싱가포르", kind: "eSIM", title: "중화권 데이터 eSIM", blurb: "타이베이·홍콩·싱가포르 여행에 쓰는 데이터 eSIM이에요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=중국 eSIM&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "singapore-attraction", region: "중화권", area: "싱가포르", kind: "투어·입장권", title: "싱가포르 인기 명소 입장권", blurb: "싱가포르의 인기 명소 입장권을 한곳에 모아 두었어요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=싱가포르 입장권&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } },
+    { id: "korea-citypass", region: "한국", area: "부산·제주·대전", kind: "투어·입장권", title: "국내 시티투어·입장권", blurb: "부산·제주·대전 여행에 붙이는 시티투어와 입장권이에요.", partners: ["myrealtrip", "klook"], links: { myrealtrip: "https://myrealt.rip/1LTAld1", klook: "https://www.klook.com/ko/search/result/?query=서울 패스&aid=32838" } },
+    { id: "guam-island", region: "괌", area: "투몬", kind: "투어·입장권", title: "괌 아일랜드 투어", blurb: "괌의 바다와 명소를 하루에 도는 아일랜드 투어예요.", partners: ["klook", "myrealtrip"], links: { klook: "https://www.klook.com/ko/search/result/?query=괌 투어&aid=32838", myrealtrip: "https://myrealt.rip/1LTAld1" } }
   ],
 
-  /* 여행 준비물 — 쿠팡 파트너스 추천템 8종 (2026-12-26 반영).
+  /* 여행 준비물 — 쿠팡 파트너스 추천템 20종 · 4개 분류 (2026-12-31 개편: 8종 → 20종, 분류 추가).
+     cat: 카테고리 필터 키 — "기내·수납" | "충전·전자" | "숙소·온천" | "겨울·필수" (app.js GEAR_CAT_ORDER).
      link: 쿠팡 파트너스 공식 API로 발급·302 검증한 단축 링크(link.coupang.com/a/..., lptag=AF7333803) [확인].
-     config.js coupangPartners.enabled = true 와 함께 '쿠팡에서 보기' 버튼이 켜집니다. 가격·평점은 표시하지 않습니다. */
+           기존 8종 링크는 2026-12-26 발급 그대로 유지, 신규 12종은 2026-12-31 products/search → deeplink 발급.
+     blurb: 짧고 실용적인 1줄 팁. 가격·평점·후기 수·'최저가' 표현은 쓰지 않습니다.
+     config.js coupangPartners.enabled = true 와 함께 '쿠팡에서 보기' 버튼이 켜집니다. */
   gear: [
-    { id: "carry-on", icon: "🧳", name: "캐리어", blurb: "기내 반입·위탁 크기를 먼저 정하고, 가벼운 소재·확장형 여부를 확인하세요.", link: "https://link.coupang.com/a/jMOjbxyXM4" },
-    { id: "compression-pouch", icon: "👜", name: "압축 파우치", blurb: "패딩·니트처럼 부피 큰 겨울 옷을 줄여 줄여 담을 때 쓰는 자리예요.", link: "https://link.coupang.com/a/jMOjbB1ocK" },
-    { id: "adapter", icon: "🔌", name: "멀티어댑터", blurb: "일본은 100V·A형 플러그예요. 베트남·태국도 A형 플러그를 같이 써요.", link: "https://link.coupang.com/a/jMOjbHmfeK" },
-    { id: "walking-shoes", icon: "👟", name: "워킹화", blurb: "여행은 하루 종일 걷는 일이 많아요. 쿠션 좋은 신발을 챙기세요.", link: "https://link.coupang.com/a/jMOjbOSuI0" },
-    { id: "neck-pillow", icon: "💤", name: "목베개", blurb: "장거리 비행·기차에서 목을 받쳐 줄 목베개 자리예요.", link: "https://link.coupang.com/a/jMOjbTT7oO" },
-    { id: "power-bank", icon: "🔋", name: "보조배터리", blurb: "기내 반입은 휴대만 가능해요. 용량(Wh) 표시를 확인하세요.", link: "https://link.coupang.com/a/jMOjbZwzyS" },
-    { id: "toiletry-bag", icon: "🧴", name: "여행용 세면 파우치", blurb: "호텔 어메니티가 적은 숙소에 대비해 작게 나눠 담을 파우치 자리예요.", link: "https://link.coupang.com/a/jMOjb4SDbo" },
-    { id: "umbrella", icon: "☂️", name: "접이식 우산", blurb: "가방에 쏙 들어가는 초경량 접이식 우산 자리예요.", link: "https://link.coupang.com/a/jMOjcaEr4C" }
+    /* ── 기내·수납 (7) ── */
+    { id: "carry-on", cat: "기내·수납", icon: "🧳", name: "캐리어", blurb: "기내 반입·위탁 크기를 먼저 정하고, 가벼운 소재·확장형 여부를 확인하세요.", link: "https://link.coupang.com/a/jMOjbxyXM4" },
+    { id: "compression-pouch", cat: "기내·수납", icon: "👜", name: "압축 파우치", blurb: "패딩·니트처럼 부피 큰 옷을 눌러 담아 캐리어 공간을 아껴요.", link: "https://link.coupang.com/a/jMOjbB1ocK" },
+    { id: "neck-pillow", cat: "기내·수납", icon: "💤", name: "목베개", blurb: "장거리 비행·기차에서 목을 받쳐 잠깐이라도 푹 자고 싶을 때 챙기세요.", link: "https://link.coupang.com/a/jMOjbTT7oO" },
+    { id: "passport-wallet", cat: "기내·수납", icon: "🛂", name: "여권지갑", blurb: "여권·항공권·카드를 한곳에 넣어 두면 출입국 심사 때 찾기 쉬워요.", link: "https://link.coupang.com/a/jUlcCQTP0m" },
+    { id: "sleep-mask", cat: "기내·수납", icon: "😴", name: "수면안대", blurb: "기내 조명이 꺼지지 않을 때 빛을 가려 숙면을 도와줘요.", link: "https://link.coupang.com/a/jUlcCU5fwa" },
+    { id: "luggage-scale", cat: "기내·수납", icon: "⚖️", name: "캐리어 저울", blurb: "출국 전 캐리어 무게를 미리 재 초과 수하물 요금을 막아요.", link: "https://link.coupang.com/a/jUlcC0Q4po" },
+    { id: "cabin-slippers", cat: "기내·수납", icon: "🩴", name: "기내 슬리퍼", blurb: "장거리 비행에서 신발을 벗고 갈아 신기 좋은 접이식 슬리퍼예요.", link: "https://link.coupang.com/a/jUlcC6twzs" },
+    /* ── 충전·전자 (5) ── */
+    { id: "adapter", cat: "충전·전자", icon: "🔌", name: "멀티어댑터", blurb: "일본은 100V·A형 플러그예요. 베트남·태국도 A형 플러그를 같이 써요.", link: "https://link.coupang.com/a/jMOjbHmfeK" },
+    { id: "power-bank", cat: "충전·전자", icon: "🔋", name: "보조배터리", blurb: "기내 반입은 휴대만 가능해요. 용량(Wh) 표시를 확인하세요.", link: "https://link.coupang.com/a/jMOjbZwzyS" },
+    { id: "travel-power-strip", cat: "충전·전자", icon: "⚡", name: "휴대용 멀티탭", blurb: "숙소 콘센트가 부족할 때 한 자리에서 여러 기기를 한꺼번에 충전해요.", link: "https://link.coupang.com/a/jUlcDbT9C8" },
+    { id: "fast-charge-cable", cat: "충전·전자", icon: "🔗", name: "고속 충전 케이블", blurb: "폰·태블릿·보조배터리를 빠르게 채울 고속 케이블을 여분으로 챙기세요.", link: "https://link.coupang.com/a/jUlcDgWmw8" },
+    { id: "cable-pouch", cat: "충전·전자", icon: "👝", name: "케이블 파우치", blurb: "충전기와 케이블을 한 파우치에 모아 두면 가방 안에서 엉키지 않아요.", link: "https://link.coupang.com/a/jUlcDmIbqm" },
+    /* ── 숙소·온천 (5) ── */
+    { id: "toiletry-bag", cat: "숙소·온천", icon: "🧴", name: "여행용 세면 파우치", blurb: "호텔 어메니티가 적은 숙소에 대비해 세면도구를 작게 나눠 담아요.", link: "https://link.coupang.com/a/jMOjb4SDbo" },
+    { id: "waterproof-pouch", cat: "숙소·온천", icon: "🌊", name: "방수팩", blurb: "물놀이·비 오는 날에도 폰을 꺼내 쓸 수 있는 목걸이형 방수팩이 안전해요.", link: "https://link.coupang.com/a/jUlcDrtQce" },
+    { id: "sauna-hair-cap", cat: "숙소·온천", icon: "🧖", name: "온천·사우나 헤어캡", blurb: "온천·사우나에서 머리가 젖거나 뜨거운 김에 상하지 않게 챙겨 쓰세요.", link: "https://link.coupang.com/a/jUlcDxtFv2" },
+    { id: "mini-hair-iron", cat: "숙소·온천", icon: "💇", name: "휴대용 미니 고데기", blurb: "작은 미니 고데기로 여행지에서도 앞머리와 볼륨을 간단히 정리해요.", link: "https://link.coupang.com/a/jUlcDBWF9U" },
+    { id: "coin-purse", cat: "숙소·온천", icon: "🪙", name: "동전지갑", blurb: "일본·유럽 동전을 한곳에 모아 두면 계산할 때 빠르게 꺼내 써요.", link: "https://link.coupang.com/a/jUlcDHnntQ" },
+    /* ── 겨울·필수 (3) ── */
+    { id: "walking-shoes", cat: "겨울·필수", icon: "👟", name: "워킹화", blurb: "여행은 하루 종일 걷는 일이 많아요. 쿠션 좋은 신발을 챙기세요.", link: "https://link.coupang.com/a/jMOjbOSuI0" },
+    { id: "umbrella", cat: "겨울·필수", icon: "☂️", name: "접이식 우산", blurb: "갑작스러운 비에 대비해 가방에 쏙 들어가는 접이식 우산을 챙겨요.", link: "https://link.coupang.com/a/jMOjcaEr4C" },
+    { id: "hot-pack", cat: "겨울·필수", icon: "🔥", name: "핫팩", blurb: "겨울 여행에서 시린 손과 주머니를 녹여 줄 포켓형 핫팩을 몇 개 챙기세요.", link: "https://link.coupang.com/a/jUlcDK6pK8" }
   ]
 };
