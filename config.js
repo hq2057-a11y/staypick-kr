@@ -163,11 +163,11 @@ window.STAYPICK_CONFIG = {
   },
 
   /* 6) 여행 준비물 — 쿠팡 파트너스 추천템 자리
-     · 개별 상품 링크는 data.js의 gear[].link 에 넣습니다.
+     · 개별 상품 링크·상품 사진은 data.js의 gear[].link·gear[].image 에 넣습니다.
      · enabled를 true로 바꾸고 링크를 채우면 '쿠팡에서 보기' 버튼이 켜집니다. */
   coupangPartners: {
     name: "쿠팡 파트너스",
-    enabled: true, // 2026-12-31 개편: 여행 준비물 20종 제휴 링크(기존 8종 + 신규 12종, link.coupang.com, 302 검증·lptag=AF7333803) 연결
-    note: "쿠팡 파트너스 제휴 링크로 여행 준비물 20종을 연결했어요."
+    enabled: true, // 2026-12-31 2차 개편: 여행 준비물 32종(8개 품목 × 4종, 실제 상품 사진) — deeplink 단축 링크(link.coupang.com, 302 검증·lptag=AF7333803)·productImage 32/32 HTTP 200 확인
+    note: "쿠팡 파트너스 제휴 링크로 여행 준비물 32종을 연결했어요. 품목마다 여러 상품을 골라 볼 수 있어요."
   }
 };

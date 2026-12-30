@@ -17,8 +17,8 @@
   var KIND_CLASS = { "교통패스": "kind-pass", "eSIM": "kind-esim", "투어·입장권": "kind-tour" };
   var TOUR_REGION_ORDER = ["일본", "동남아", "중화권", "한국", "괌"];
   var TOUR_KIND_ORDER = ["투어·입장권", "교통패스", "eSIM"];
-  var GEAR_CAT_ORDER = ["기내·수납", "충전·전자", "숙소·온천", "겨울·필수"];
-  var GEAR_CAT_CLASS = { "기내·수납": "cat-cabin", "충전·전자": "cat-power", "숙소·온천": "cat-stay", "겨울·필수": "cat-winter" };
+  var GEAR_CAT_ORDER = ["캐리어", "압축 파우치", "멀티어댑터", "보조배터리", "목베개", "세면 파우치", "워킹화·슬리퍼", "겨울·기타"];
+  var GEAR_CAT_CLASS = { "캐리어": "cat-carry", "압축 파우치": "cat-compress", "멀티어댑터": "cat-adapter", "보조배터리": "cat-battery", "목베개": "cat-neck", "세면 파우치": "cat-toiletry", "워킹화·슬리퍼": "cat-shoes", "겨울·기타": "cat-winter" };
 
   var state = {
     tab: "hotels",
@@ -543,15 +543,17 @@
       : '<span class="btn btn-sm is-disabled" aria-disabled="true">쿠팡에서 보기<small>준비중</small></span>';
     var cat = g.cat || "";
     var catCls = GEAR_CAT_CLASS[cat] || "";
+    var photo = g.image
+      ? '<div class="gear-photo"><img src="' + esc(g.image) + '" alt="' + esc(g.name) + '" width="104" height="104" loading="lazy" decoding="async"></div>'
+      : "";
     return '' +
       '<article class="gear-card" data-gear="' + esc(g.id) + '" data-cat="' + esc(cat) + '">' +
-        '<span class="gear-ico" aria-hidden="true">' + esc(g.icon) + "</span>" +
-        '<div class="gear-text">' +
-          '<div class="gear-head"><h3 class="gear-name">' + esc(g.name) + "</h3>" +
-            (cat ? '<span class="gear-tag ' + catCls + '">' + esc(cat) + "</span>" : "") +
-          "</div>" +
-          '<p class="gear-blurb">' + esc(g.blurb) + "</p></div>" +
-        '<div class="gear-cta">' + cta + "</div>" +
+        photo +
+        '<div class="gear-body">' +
+          (cat ? '<span class="gear-tag ' + catCls + '">' + esc(cat) + "</span>" : "") +
+          '<h3 class="gear-name" title="' + esc(g.name) + '">' + esc(g.name) + "</h3>" +
+          '<div class="gear-cta">' + cta + "</div>" +
+        "</div>" +
       "</article>";
   }
   function renderGear() {

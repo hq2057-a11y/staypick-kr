@@ -552,33 +552,49 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 14px 14px 24px; }
 }
 .partner-links a:hover { border-color: var(--accent-line); color: var(--accent-dark); background: var(--accent-soft); }
 
-/* ---------- Gear ---------- */
+/* ---------- Gear (쿠팡앱 리스트 스타일: 실제 상품 사진 + 상품명 + 쿠팡에서 보기) ---------- */
+.gear-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .gear-card {
-  display: flex; align-items: center; gap: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-  padding: 13px 14px; box-shadow: var(--shadow-sm); min-width: 0;
+  display: flex; align-items: stretch; gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 10px; box-shadow: var(--shadow-sm); min-width: 0;
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
-.gear-ico {
-  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
-  display: grid; place-items: center; font-size: 22px;
-  background: var(--bg); border: 1px solid var(--line);
+@media (hover: hover) { .gear-card:hover { box-shadow: var(--shadow); border-color: var(--line-strong); } }
+.gear-photo {
+  flex: 0 0 auto; width: 104px; height: 104px; border-radius: 14px;
+  background: #fff; border: 1px solid var(--line); overflow: hidden;
 }
-.gear-text { flex: 1 1 auto; min-width: 0; }
-.gear-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.gear-name { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.gear-photo img { width: 100%; height: 100%; object-fit: cover; }
+.gear-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .gear-tag {
-  flex: 0 0 auto; display: inline-flex; align-items: center; height: 19px; padding: 0 7px;
-  border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
+  border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
   background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); white-space: nowrap;
 }
-.gear-tag.cat-cabin { background: #EEF3FF; color: #2A4B8D; border-color: #D6E0F7; }
-.gear-tag.cat-power { background: #FFF6E0; color: #8A5A00; border-color: #F5E1AE; }
-.gear-tag.cat-stay { background: var(--emerald-soft); color: #0B6B4B; border-color: #BFE8D6; }
-.gear-tag.cat-winter { background: #FDEEF0; color: #A33246; border-color: #F6CFD6; }
-.gear-blurb { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
-.gear-cta { flex: 0 0 auto; }
-.gear-card .btn { flex-direction: column; line-height: 1.15; min-height: 40px; padding: 0 10px; font-size: 11.5px; white-space: normal; text-align: center; }
-.gear-card .btn small { display: block; font-size: 10px; font-weight: 700; opacity: 0.8; }
+.gear-tag.cat-carry { background: #EEF3FF; color: #2A4B8D; border-color: #D6E0F7; }
+.gear-tag.cat-compress { background: var(--emerald-soft); color: #0B6B4B; border-color: #BFE8D6; }
+.gear-tag.cat-adapter { background: #FFF6E0; color: #8A5A00; border-color: #F5E1AE; }
+.gear-tag.cat-battery { background: #F1ECFF; color: #5B3FB5; border-color: #DDD3F7; }
+.gear-tag.cat-neck { background: #E6F4FB; color: #146082; border-color: #C5E4F2; }
+.gear-tag.cat-toiletry { background: #FDEEF0; color: #A33246; border-color: #F6CFD6; }
+.gear-tag.cat-shoes { background: #EEF7E4; color: #3F6A17; border-color: #D3E8BF; }
+.gear-tag.cat-winter { background: #FFF0E6; color: #A8480F; border-color: #FBD4B8; }
+.gear-name {
+  margin: 0; width: 100%; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.38;
+  color: var(--ink); word-break: keep-all; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.gear-cta { margin-top: auto; padding-top: 4px; width: 100%; }
+.gear-cta .btn { width: 100%; border-radius: 10px; min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+.gear-cta .btn small { display: block; font-size: 10px; font-weight: 700; opacity: 0.8; }
+@media (min-width: 760px) {
+  .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .gear-photo { width: 112px; height: 112px; }
+}
+@media (min-width: 1040px) {
+  .gear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
