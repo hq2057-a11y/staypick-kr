@@ -717,12 +717,20 @@
   /* ---------- events ---------- */
   function bindEvents() {
     var qInput = $("#q"), clearQ = $("#clearQ");
+    var quickTags = $$(".hero-tag[data-quick-q]");
+    function syncQuickTags() {
+      var cur = state.q.trim();
+      quickTags.forEach(function (btn) {
+        btn.classList.toggle("is-active", !!cur && btn.getAttribute("data-quick-q") === cur);
+      });
+    }
     if (qInput) {
       qInput.addEventListener("input", function () {
         state.q = qInput.value;
         if (clearQ) clearQ.hidden = !state.q;
         if (state.tab !== "hotels") setTab("hotels");
         renderHotels();
+        syncQuickTags();
       });
     }
     if (clearQ) {
@@ -731,8 +739,22 @@
         if (qInput) { qInput.value = ""; qInput.focus(); }
         clearQ.hidden = true;
         renderHotels();
+        syncQuickTags();
       });
     }
+    // 인기 검색 태그: 검색창에 키워드를 넣고 바로 필터링
+    quickTags.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var kw = btn.getAttribute("data-quick-q") || "";
+        if (state.tab !== "hotels") setTab("hotels");
+        state.q = kw;
+        if (qInput) qInput.value = kw;
+        if (clearQ) clearQ.hidden = !kw;
+        renderHotels();
+        syncQuickTags();
+        if (qInput) { try { qInput.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
+      });
+    });
     var sortSel = $("#sort");
     if (sortSel) sortSel.addEventListener("change", function () { state.sort = sortSel.value; renderHotels(); });
 
@@ -742,6 +764,7 @@
       if (qInput) qInput.value = "";
       if (clearQ) clearQ.hidden = true;
       renderHotels();
+      syncQuickTags();
     });
 
     document.addEventListener("click", function (e) {

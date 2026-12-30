@@ -26,12 +26,6 @@
       </span>
     </a>
 
-    <form class="search" id="searchForm" role="search" autocomplete="off" onsubmit="return false;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="번호·지역·숙소명·키워드 검색" aria-label="숙소 통합 검색 (번호 예: 01, 21 · 지역 · 숙소명 · 키워드)" autocomplete="off">
-      <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>×</button>
-    </form>
-
     <div class="top-links" id="topLinks" aria-label="소셜 링크"></div>
   </div>
 
@@ -52,10 +46,17 @@
       <p class="hero-eyebrow">STAYPICK · 숙소 모음</p>
       <h1 class="hero-title" data-hero-title>한국인이 자주 찾는 숙소를 한곳에</h1>
       <p class="hero-sub" data-hero-sub>위치·후기·가성비를 따져 고른 숙소 34곳과 제휴 할인 페이지, 투어·패스, 여행 준비물을 한 번에 확인하세요.</p>
-      <div class="hero-stats">
-        <span class="hero-stat"><b id="statHotels">34</b>곳 숙소</span>
-        <span class="hero-stat"><b id="statDeals">6</b>개 제휴사</span>
-        <span class="hero-stat"><b id="statTours">15</b>개 투어·패스 자리</span>
+      <form class="search hero-search" id="searchForm" role="search" autocomplete="off" onsubmit="return false;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="번호·지역·숙소명·키워드 검색" aria-label="숙소 통합 검색 (번호 예: 01, 21 · 지역 · 숙소명 · 키워드)" autocomplete="off">
+        <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기" hidden>×</button>
+      </form>
+      <div class="hero-tags" role="group" aria-label="인기 검색어">
+        <span class="hero-tags-label" aria-hidden="true">인기 검색</span>
+        <button class="hero-tag" type="button" data-quick-q="온천" aria-label="온천 검색"><span class="hero-tag-hash" aria-hidden="true">#</span>온천</button>
+        <button class="hero-tag" type="button" data-quick-q="제주" aria-label="제주 검색"><span class="hero-tag-hash" aria-hidden="true">#</span>제주</button>
+        <button class="hero-tag" type="button" data-quick-q="도쿄" aria-label="도쿄 검색"><span class="hero-tag-hash" aria-hidden="true">#</span>도쿄</button>
+        <button class="hero-tag" type="button" data-quick-q="부산" aria-label="부산 검색"><span class="hero-tag-hash" aria-hidden="true">#</span>부산</button>
       </div>
     </div>
 
